@@ -24,6 +24,16 @@
 html, body { min-height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-ui); font-size: 15px; transition: background-color 1.4s ease, color 1.4s ease; }
 @media (prefers-reduced-motion: reduce) { body, .bar i { transition: none !important; } }
+.pbox svg { width: 100%; height: auto; display: block; }
+html.pmode, html.pmode body { background: #1C1814 !important; }
+html.pmode #app { max-width: 600px; padding: 0; }
+.pfull .pbox { min-height: 100vh; background: #1C1814; }
+.pfull svg { animation: pfade 1.2s ease both; }
+@keyframes pfade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pfull svg { animation: none; } }
+.pend { background: #1D1812; display: flex; justify-content: center; padding: 8px 16px 56px; }
+.pend button { color: #F6ECDD; border-color: rgba(246, 236, 221, .45); background: transparent; text-align: center; min-width: 200px; }
+.perr { color: #F6ECDD; padding: 40px 20px; margin: 0; }
 #app { max-width: 440px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); padding-block: 20px 32px; box-sizing: border-box; }
 .screen { display: flex; flex-direction: column; gap: 14px; }
 .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
@@ -171,7 +181,7 @@ var THEMES = {
 
 /* ---------- 角色 ---------- */
 function newLife() {
-  var c = { st: { res: 0, abi: 0, rel: 0, hea: 0 }, f: {}, p: {}, whys: [], notRec: [], locks: 0 };
+  var c = { st: { res: 0, abi: 0, rel: 0, hea: 0 }, f: {}, p: {}, whys: [], notRec: [], locks: 0, log: [] };
   c.sex = chance(0.5) ? 'M' : 'F';
   c.cn = pick(SURN) + pick(c.sex === 'M' ? GN_M : GN_F);
   c.en = pick(c.sex === 'M' ? EN_M : EN_F);
@@ -800,6 +810,9 @@ Game.prototype.choose = function (i) {
   if (ch.fx) ch.fx(this.c);
   this.c._mult = 1;
   sc.picked = i;
+  /* 人生海報用：記下每個選擇的所有選項和選了哪一個 */
+  this.c.log.push({ t: sc.title, y: sc.y, m: sc.m, age: sc.age, ph: sc.phase, warm: sc.warm || 0, turn: !!sc.turn,
+    o: sc.choices.map(function (x) { return [x.t, x.lock || '']; }), p: i });
   if (sc.turn) this.c.turns.push({ t: sc.title, c: ch.t });
   sc.result = typeof ch.r === 'function' ? ch.r(this.c) : (ch.r || '');
   if (typeof REACT !== 'undefined' && REACT[sc.title] && chance(0.55)) { var tw = pickTwist(this.c, sc.title, ch.t); if (tw) { if (tw.fx) tw.fx(this.c); sc.twist = tw.t; } }
@@ -2786,8 +2799,7 @@ var ART_BY_TITLE = {
       render();
       return;
     }
-    if (b.dataset.code) { sendCode(); return; }
-    if (b.dataset.again) { showStart(); window.scrollTo(0, 0); return; }
+    if (b.dataset.again) { document.documentElement.classList.remove('pmode'); showStart(); window.scrollTo(0, 0); return; }
   });
 
   /* ---------- 開始 ---------- */
@@ -2817,68 +2829,169 @@ var ART_BY_TITLE = {
       '</main>';
   }
 
+  /* ---------- 人生海報：每個選擇的所有選項畫成樹狀圖，走過的路在聚光燈下（SVG，直接顯示在頁面，往下捲動觀看） ---------- */
+  var PW = 600;
+  var F_STORY = "'LXGW WenKai TC', serif", F_UI = "Huninn, 'LXGW WenKai TC', sans-serif";
+  var P_AMBER = '#F3B95F', P_CREAM = '#F6ECDD', P_DIM = 'rgba(236,222,200,0.5)', P_FAINT = 'rgba(214,196,170,0.3)', P_RUST = '#D08C6E';
+  function pmix(a, b, t) { var x = hex(a), y = hex(b); return '#' + x.map(function (v, i) { return Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0'); }).join(''); }
+  function spineColor(e) { return e.ph === 'hk' ? P_AMBER : pmix('#9CC3E4', '#F3C77A', Math.min(1, e.warm || 0)); }
+  var mctx = null;
+  try { mctx = document.createElement('canvas').getContext('2d'); } catch (e) {}
+  function tw(s, size, bold, fam) {
+    if (mctx) { mctx.font = (bold ? '700 ' : '400 ') + size + 'px ' + (fam || F_STORY); return mctx.measureText(s).width; }
+    var w = 0; Array.from(String(s)).forEach(function (ch) { w += /[\u0000-ÿ]/.test(ch) ? 0.56 : 1; }); return w * size;
+  }
+  function wrapLines(s, maxW, size, bold) {
+    var out = [], cur = '';
+    Array.from(String(s)).forEach(function (ch) {
+      if (cur && tw(cur + ch, size, bold) > maxW && '，。、；：？！」）…'.indexOf(ch) < 0) { out.push(cur); cur = ch; } else cur += ch;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function buildPoster(c) {
+    var W = PW, log = c.log, glow = [], faint = [], dashed = [], txt = [], over = [], lights = [], H;
+    function T(s, x, y, size, col, anchor, bold, fam, op) {
+      txt.push('<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + size + '" fill="' + col + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') +
+        (bold ? ' font-weight="700"' : '') + ' font-family="' + (fam || F_STORY) + '"' + (op ? ' opacity="' + op + '"' : '') + '>' + esc(s) + '</text>');
+    }
+    function lockAt(x, y) { return '<g fill="' + P_RUST + '" stroke="' + P_RUST + '" stroke-width="1.6"><path d="M' + (x - 4) + ' ' + (y - 3) + 'v-2.5a4 4 0 0 1 8 0v2.5" fill="none"/><rect x="' + (x - 5.5) + '" y="' + (y - 3) + '" width="11" height="8.5" rx="1.5" stroke="none"/></g>'; }
+    function sideText(nx, ny, l1, l2, tag) {
+      var right = nx <= W / 2, x = right ? nx + 22 : nx - 22, an = right ? 'start' : 'end';
+      T(l1, x, ny - 10, 15, P_DIM, an, false, F_UI);
+      T(l2, x, ny + 18, 24, P_CREAM, an, true);
+      if (tag) { var w = tw(l2, 24, true); T(tag, right ? x + w + 10 : x - w - 10, ny + 16, 13, P_AMBER, an, true, F_UI); }
+    }
+    function curve(x1, y1, x2, y2) { return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'C' + x1.toFixed(1) + ' ' + (y1 + 44).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + (y2 - 44).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1); }
+    function line(x1, y1, x2, y2) { return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1); }
+
+    /* 標題 */
+    T(FELLOW ? '1inHKP · 團契版' : '1inHKP', W / 2, 62, 17, P_AMBER, 'middle', true, F_UI);
+    T(c.cn, W / 2, 132, 58, P_CREAM, 'middle', true);
+    T(c.en, W / 2, 170, 22, P_DIM, 'middle', false, F_UI);
+    T(c.b + '年生於' + c.dist0 + '　·　' + c.migYear + '年移居' + c.city, W / 2, 214, 19, P_CREAM, 'middle');
+    T(log.length + ' 個選擇　·　' + c.locks + ' 次想選卻選不到', W / 2, 252, 20, P_AMBER, 'middle', true);
+    var ly = 296, lx = 64;
+    glow.push({ d: line(lx, ly, lx + 30, ly), col: P_AMBER });
+    T('走過的路', lx + 40, ly + 5, 14, P_CREAM, 'start', false, F_UI);
+    faint.push(line(lx + 156, ly, lx + 186, ly));
+    T('沒有走的路', lx + 196, ly + 5, 14, P_DIM, 'start', false, F_UI);
+    dashed.push(line(lx + 322, ly, lx + 352, ly));
+    over.push(lockAt(lx + 366, ly + 1));
+    T('選不到', lx + 378, ly + 5, 14, P_RUST, 'start', false, F_UI);
+
+    /* 起點 */
+    var x = W / 2, y = 372;
+    over.push('<circle cx="' + x + '" cy="' + y + '" r="8" fill="' + P_AMBER + '" filter="url(#pglow)"/>');
+    sideText(x, y, c.b + '年 · 0歲', '在' + c.dist0 + '出生');
+    lights.push([x, y]);
+    var prevX = x, prevBottom = y + 8, prevCol = P_AMBER, migY = 0, k;
+
+    for (k = 0; k < log.length; k++) {
+      var e = log[k], n = e.o.length, col = spineColor(e);
+      if (!migY && e.ph !== 'hk') {
+        migY = prevBottom + 50;
+        glow.push({ d: line(prevX, prevBottom, prevX, migY + 40), col: prevCol });
+        var t1 = c.migYear + '年 · 離開香港，落腳' + c.city, w1 = tw(t1, 17, true, F_UI) + 62;
+        over.push('<line x1="40" y1="' + migY + '" x2="' + (W - 40) + '" y2="' + migY + '" stroke="url(#pmig)" stroke-width="1.5"/>' +
+          '<rect x="' + (W / 2 - w1 / 2) + '" y="' + (migY - 20) + '" width="' + w1 + '" height="40" rx="20" fill="#111821" stroke="#9CC3E4" stroke-opacity=".7" stroke-width="1.5"/>' +
+          '<g transform="translate(' + (W / 2 - w1 / 2 + 26) + ' ' + migY + ') rotate(-14) scale(.7)" fill="#9CC3E4"><path d="M-22 2L18-2Q26 0 18 3L-22 5Z"/><path d="M-2 1L-12-16H-6L8 0Z"/><path d="M-2 3L-12 19H-6L8 3Z"/><path d="M-20 2L-26-8H-22L-14 2Z"/></g>' +
+          '<text x="' + (W / 2 + 14) + '" y="' + (migY + 6) + '" font-size="17" font-weight="700" fill="#DCEAF6" text-anchor="middle" font-family="' + F_UI + '">' + esc(t1) + '</text>');
+        prevBottom = migY + 40;
+        y = migY + 96;
+      } else y = prevBottom + 46;
+      var nodeX = prevX, nodeY = y;
+      glow.push({ d: line(prevX, prevBottom, nodeX, nodeY), col: prevCol });
+      /* 選項位置：保持原本次序，令選了的那一項盡量靠近中間 */
+      var spc = Math.min(172, (W - 56) / n), LW = spc - 14;
+      var target = W / 2 + 90 * Math.sin(k * 1.3), Lb = 24 + LW / 2, Rb = W - 24 - LW / 2;
+      var off = Math.max(Lb, Math.min(Rb - (n - 1) * spc, target - e.p * spc));
+      var slotY = nodeY + 74, labTop = slotY + 14, blockH = 0, xs = [], labs = [];
+      for (var i = 0; i < n; i++) {
+        xs.push(off + i * spc);
+        var mine = i === e.p, ls = wrapLines(e.o[i][0], mine ? LW - 26 : LW, mine ? 18 : 17, mine);
+        if (ls.length > 4) { ls = ls.slice(0, 4); ls[3] = ls[3].slice(0, -1) + '…'; }
+        labs.push(ls);
+        blockH = Math.max(blockH, ls.length * 23 + (e.o[i][1] ? 24 : 0) + (mine ? 16 : 0));
+      }
+      for (i = 0; i < n; i++) {
+        if (i === e.p) continue;
+        var sx = xs[i], locked = !!e.o[i][1];
+        (locked ? dashed : faint).push(curve(nodeX, nodeY, sx, slotY));
+        over.push('<circle cx="' + sx.toFixed(1) + '" cy="' + slotY.toFixed(1) + '" r="4.5" fill="none" stroke="' + P_FAINT + '" stroke-width="1.5"/>');
+        labs[i].forEach(function (ln, j) { T(ln, sx, labTop + 18 + j * 23, 17, P_CREAM, 'middle', false, F_STORY, locked ? 0.32 : 0.5); });
+        if (locked) {
+          var rs = '選不到：' + e.o[i][1], ry = labTop + 18 + labs[i].length * 23 + 1;
+          var rl = wrapLines(rs, LW - 14, 13, false)[0];
+          var rw = tw(rl, 13, false, F_UI);
+          over.push(lockAt(sx - rw / 2 - 2, ry - 4));
+          T(rl, sx + 8, ry, 13, P_RUST, 'middle', false, F_UI);
+        }
+      }
+      var cx = xs[e.p];
+      glow.push({ d: curve(nodeX, nodeY, cx, slotY), col: col });
+      var cl = labs[e.p], pw = Math.max.apply(null, cl.map(function (ln) { return tw(ln, 18, true); })) + 28, ph = cl.length * 23 + 16, pt = labTop - 4;
+      over.push('<rect x="' + (cx - pw / 2).toFixed(1) + '" y="' + pt.toFixed(1) + '" width="' + pw.toFixed(1) + '" height="' + ph + '" rx="12" fill="#30261a" stroke="' + col + '" stroke-width="1.8" filter="url(#pglow)"/>');
+      cl.forEach(function (ln, j) { T(ln, cx, pt + 25 + j * 23, 18, '#FFF4DE', 'middle', true); });
+      over.push('<circle cx="' + nodeX.toFixed(1) + '" cy="' + nodeY.toFixed(1) + '" r="' + (e.turn ? 9 : 7) + '" fill="' + col + '" filter="url(#pglow)"/>' +
+        (e.turn ? '<circle cx="' + nodeX.toFixed(1) + '" cy="' + nodeY.toFixed(1) + '" r="15" fill="none" stroke="' + col + '" stroke-width="1.5"/>' : ''));
+      sideText(nodeX, nodeY, e.y + '年 · ' + e.age + '歲', e.t, e.turn ? '轉捩點' : '');
+      lights.push([cx, pt + ph / 2]);
+      prevX = cx; prevBottom = pt + ph; prevCol = col;
+      y = labTop + blockH;
+    }
+
+    /* 終點 */
+    var endY = Math.max(prevBottom, y) + 76;
+    glow.push({ d: line(prevX, prevBottom, prevX, endY), col: prevCol });
+    over.push('<circle cx="' + prevX.toFixed(1) + '" cy="' + endY + '" r="11" fill="' + prevCol + '" filter="url(#pglow)"/><circle cx="' + prevX.toFixed(1) + '" cy="' + endY + '" r="19" fill="none" stroke="' + prevCol + '" stroke-width="1.5"/>');
+    sideText(prevX, endY, '2026年11月 · ' + (2026 - c.b) + '歲', '現在，在' + c.city);
+    lights.push([prevX, endY]);
+
+    /* 結尾：主題經文 */
+    var th = THEMES[themeOf(c)], fy = endY + 110;
+    T('這一生的主題：' + th.name, W / 2, fy, 20, P_AMBER, 'middle', true, F_UI);
+    var vl = wrapLines('「' + th.v + '」', 480, 20, false);
+    vl.forEach(function (ln, j) { T(ln, W / 2, fy + 44 + j * 31, 20, P_CREAM, 'middle'); });
+    var ry2 = fy + 44 + vl.length * 31;
+    T(th.ref + '（和合本）', W / 2, ry2 + 2, 14, P_DIM, 'middle', false, F_UI);
+    T('每一條沒有走的路，都是另一個人的一生。', W / 2, ry2 + 64, 17, P_DIM, 'middle');
+    H = Math.ceil(ry2 + 120);
+
+    var mf = migY ? migY / H : 0.6;
+    var s = '<svg class="psvg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(c.cn) + '的人生海報：' + log.length + '個選擇的樹狀圖，走過的路被照亮">' +
+      '<defs><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1814"/><stop offset="' + Math.max(0.05, mf - 0.04).toFixed(3) + '" stop-color="#1A1611"/><stop offset="' + Math.min(0.97, mf + 0.02).toFixed(3) + '" stop-color="#111821"/><stop offset="1" stop-color="#1D1812"/></linearGradient>' +
+      '<radialGradient id="ptop" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#FFE2AA" stop-opacity=".22"/><stop offset="1" stop-color="#FFE2AA" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="plight"><stop offset="0" stop-color="#FFD696" stop-opacity=".11"/><stop offset="1" stop-color="#FFD696" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="pvig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
+      '<linearGradient id="pmig" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CC3E4" stop-opacity="0"/><stop offset=".5" stop-color="#9CC3E4" stop-opacity=".5"/><stop offset="1" stop-color="#9CC3E4" stop-opacity="0"/></linearGradient>' +
+      '<filter id="pglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#pbg)"/><rect width="' + W + '" height="520" fill="url(#ptop)"/>' +
+      lights.map(function (L) { return '<circle cx="' + L[0].toFixed(1) + '" cy="' + L[1].toFixed(1) + '" r="150" fill="url(#plight)"/>'; }).join('') +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#pvig)"/>' +
+      '<g fill="none" stroke="' + P_FAINT + '" stroke-width="1.8" stroke-linecap="round">' + faint.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>' +
+      '<g fill="none" stroke="' + P_FAINT + '" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round">' + dashed.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>' +
+      '<g fill="none" stroke-width="4.5" stroke-linecap="round" filter="url(#pglow)">' + glow.map(function (g) { return '<path d="' + g.d + '" stroke="' + g.col + '"/>'; }).join('') + '</g>' +
+      '<g fill="none" stroke="#FFF8E8" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round">' + glow.map(function (g) { return '<path d="' + g.d + '"/>'; }).join('') + '</g>' +
+      over.join('') + txt.join('') + '</svg>';
+    return s;
+  }
+  function showPoster(c) {
+    var box = document.getElementById('pbox'); if (!box) return;
+    function draw() { try { box.innerHTML = buildPoster(c); } catch (e) { box.innerHTML = '<p class="perr">海報未能顯示，請按「再活一次」重新開始。</p>'; } }
+    var all = c.cn + c.en + c.dist0 + c.city + c.log.map(function (e) { return e.t + e.o.map(function (o) { return o[0] + o[1]; }).join(''); }).join('');
+    if (document.fonts && document.fonts.load) {
+      var ready = Promise.all([document.fonts.load("400 18px 'LXGW WenKai TC'", all), document.fonts.load("700 18px 'LXGW WenKai TC'", all), document.fonts.load('18px Huninn', all)]);
+      Promise.race([ready, new Promise(function (r) { setTimeout(r, 3000); })]).catch(function () {}).then(draw);
+    } else draw();
+  }
+
   /* ---------- 結局 ---------- */
   function showEnd() {
-    var c = G.c, s = summary(c), th = THEMES[themeOf(c)], dep = THEMES.departure;
-    palette('ca', 1);
-    var sex = c.sex === 'M' ? '他' : '她';
-    var rows = [
-      ['名字', c.cn + ' ' + c.en],
-      ['出生', c.b + '年 · ' + c.dist0 + ' · ' + c.housing0],
-      ['小學', c.primary],
-      ['中學', c.secondary + '（派位第' + ['', '一', '二', '三'][c.band] + '組別）'],
-      ['學歷', s.edu],
-      ['在香港的工作', c.hkJob || '—'],
-      ['移民', c.migYear + '年 · ' + (REASON[c.reason] || '') + ' · ' + (PATH[c.path] || '')],
-      ['一起走的', s.who],
-      ['留在香港的', s.stay],
-      ['暫時不被承認', c.notRec.join('、')],
-      ['帶得走的', s.keep.join('、')],
-      ['選不到的次數', c.locks + '次']
-    ];
-    if (c.faithDecision) rows.splice(rows.length - 1, 0, ['信仰的決定', c.faithYear + '年' + c.faithDecision]);
-    if (c.job && c.job !== c.hkJob) rows.splice(6, 0, ['現在的工作', c.job]);
-    app.innerHTML =
-      '<main class="screen">' +
-      '<header class="meta"><span>人生紀錄卡</span><span class="who">' + esc(c.cn + ' ' + c.en) + '</span></header>' +
-      statsHTML(c, null) +
-      '<section class="card"><h2>' + esc(c.cn) + '的一生</h2><dl>' + rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl></section>' +
-      turnsHTML(c) +
-      whysHTML(c) +
-      '<section class="card"><span class="chip">這一生的主題：' + esc(th.name) + '</span><p class="q">' + esc(th.q) + '</p><blockquote class="verse">' + esc(th.v) + '</blockquote><span class="ref">' + esc(th.ref) + '（和合本）</span></section>' +
-      '<section class="card"><span class="chip">也可以想想：' + esc(dep.name) + '</span><p class="q">' + esc(dep.q) + '</p><blockquote class="verse">' + esc(dep.v) + '</blockquote><span class="ref">' + esc(dep.ref) + '（和合本）</span></section>' +
-      '<section class="card"><label for="lastword">如果' + sex + '有一句話留給下一代，會是甚麼？（小組一起寫）</label><textarea id="lastword" maxlength="120" placeholder="寫下一句話"></textarea>' +
-      '<div class="row2"><button type="button" class="primary" data-code="1">傳給帶領人</button><p class="small" id="codemsg">按下後會產生一段紀錄碼，可以貼到 WhatsApp 傳給帶領人，放上團契追思牆。</p><textarea id="codebox" class="code" readonly hidden aria-label="紀錄碼"></textarea></div></section>' +
-      '<p class="small">2024年，全球約有1億3千萬個嬰兒出生，在香港出生的約3萬7千個，大約每3,600個嬰兒之中，只有一個。</p>' +
-      '<div class="choices"><button type="button" data-again="1">再活一次</button></div>' +
-      '</main>';
+    document.documentElement.classList.add('pmode');
+    app.innerHTML = '<main class="pfull"><div class="pbox" id="pbox"></div><div class="pend"><button type="button" data-again="1">再活一次</button></div></main>';
     window.scrollTo(0, 0);
-  }
-  function turnsHTML(c) {
-    if (!c.turns.length) return '';
-    return '<section class="card"><h2>人生轉捩點</h2><ul class="whys">' + c.turns.map(function (x) { return '<li><strong>' + esc(x.t) + '</strong>：' + esc(x.c) + '</li>'; }).join('') + '</ul></section>';
-  }
-  function whysHTML(c) {
-    var seen = {}, list = [];
-    c.whys.forEach(function (x) { if (!seen[x.w]) { seen[x.w] = 1; list.push(x); } });
-    if (!list.length) return '';
-    list = list.slice(-6);
-    return '<section class="card"><h2>前因後果</h2><p class="small">這一生裡，以下的事情和你之前的選擇有關：</p><ul class="whys">' +
-      list.map(function (x) { return '<li><strong>' + esc(x.t) + '</strong>：因為' + esc(x.w) + '</li>'; }).join('') + '</ul></section>';
-  }
-  function sendCode() {
-    var line = (document.getElementById('lastword') || {}).value || '';
-    var code = makeCode(G.c, line);
-    var text = '《1inHKP》紀錄碼：' + code;
-    var box = document.getElementById('codebox'), msg = document.getElementById('codemsg');
-    box.hidden = false; box.value = code;
-    function shown(t) { msg.textContent = t; }
-    function fallback() { box.focus(); box.select(); shown('請長按上面的紀錄碼，複製後貼到 WhatsApp 傳給帶領人。'); }
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { shown('已複製紀錄碼，請貼到 WhatsApp 傳給帶領人。'); }, fallback);
-      } else fallback();
-    } catch (e) { fallback(); }
+    showPoster(G.c);
   }
 
   showStart();
