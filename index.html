@@ -119,6 +119,192 @@ textarea { width: 100%; box-sizing: border-box; font-family: var(--f-story); fon
 .why b { font-weight: 400; font-size: 12px; border: 1px solid var(--accent); border-radius: 999px; padding: 0 8px; flex-shrink: 0; }
 .whys { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; }
 .whys strong { font-weight: 400; color: var(--accent); }
+/* ---------- 突發事件與選擇回饋 ---------- */
+.sflash { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; pointer-events: none; animation: sfl 1.5s ease forwards; }
+.sflash.urgent, .sflash.bad { background: radial-gradient(circle, rgba(178,58,42,.0) 30%, rgba(150,40,26,.55) 100%); }
+.sflash.good { background: radial-gradient(circle, rgba(255,214,120,.55) 0%, rgba(255,214,120,0) 70%); }
+.sflash b { font-family: var(--f-story); font-size: 52px; letter-spacing: .12em; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.35); animation: sflb 1.5s cubic-bezier(.2,1.6,.4,1) forwards; }
+.sflash.good b { color: #7a4a10; text-shadow: 0 0 22px rgba(255,236,180,.9); }
+@keyframes sfl { 0% { opacity: 0; } 12% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sflb { 0% { transform: scale(2.6); opacity: 0; } 25% { transform: scale(1); opacity: 1; } 75% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
+.shake { animation: shake .5s ease; }
+.shake-big { animation: shake 1.1s ease; }
+@keyframes shake { 0%,100% { transform: none; } 10%,50%,90% { transform: translate(-6px, 2px) rotate(-.6deg); } 30%,70% { transform: translate(6px, -2px) rotate(.6deg); } }
+.sbanner { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; letter-spacing: .14em; padding: 3px 12px; border-radius: 999px; color: #fff; background: #B23A2A; animation: pop .4s ease-out; }
+.sbanner.good { background: #C8902E; }
+.sbanner i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+.photo.sp { overflow: hidden; }
+.photo.sp svg { color: var(--ink); }
+.cause { position: relative; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1.5px dashed #B23A2A; animation: pop .5s .3s both; }
+.cause.good { border-color: #C8902E; }
+.cause .bf { width: 34px; height: 34px; flex-shrink: 0; color: #B23A2A; animation: flut 1.2s ease-in-out infinite; }
+.cause.good .bf { color: #C8902E; }
+.cause small { display: block; font-size: 11.5px; letter-spacing: .12em; color: #B23A2A; }
+.cause.good small { color: #A0701E; }
+.cause p { margin: 2px 0 0; font-size: 14px; line-height: 1.55; }
+@keyframes flut { 0%,100% { transform: translateY(0) scaleX(1); } 25% { transform: translateY(-3px) scaleX(.55); } 50% { transform: translateY(-1px) scaleX(1); } 75% { transform: translateY(-4px) scaleX(.6); } }
+.timer { display: flex; flex-direction: column; gap: 4px; }
+.timer .tl { display: flex; justify-content: space-between; font-size: 12.5px; color: #B23A2A; letter-spacing: .06em; }
+.timer .tb { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.timer .tb i { display: block; height: 100%; width: 100%; background: #B23A2A; transform-origin: left; }
+.timer.low .tl { animation: blink .5s infinite; }
+.omen { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); padding-top: 4px; border-top: 1px dashed var(--line); animation: pfade 1s .6s both; }
+.omen svg { width: 22px; height: 22px; color: var(--accent); flex-shrink: 0; animation: flut 1.4s ease-in-out infinite; }
+.stamp { position: absolute; right: 10px; top: -14px; font-family: var(--f-story); font-size: 15px; letter-spacing: .1em; color: #B23A2A; border: 2.5px solid #B23A2A; border-radius: 8px; padding: 2px 10px; background: rgba(251,245,230,.85); transform: rotate(-8deg); animation: stampin .45s cubic-bezier(.3,1.7,.5,1) both; }
+@keyframes stampin { 0% { transform: scale(2.4) rotate(-20deg); opacity: 0; } 100% { transform: scale(1) rotate(-8deg); opacity: 1; } }
+.result { position: relative; }
+.timedout { color: #B23A2A; font-size: 12.5px; letter-spacing: .06em; }
+.fly { position: fixed; z-index: 55; width: 9px; height: 9px; border-radius: 50%; pointer-events: none; }
+.spk { position: fixed; z-index: 55; pointer-events: none; width: 10px; height: 10px; }
+.vign { position: fixed; inset: 0; z-index: 54; pointer-events: none; box-shadow: inset 0 0 90px 30px rgba(150,30,20,.55); animation: sfl .9s ease forwards; }
+.stat.up .bar i { box-shadow: 0 0 10px 2px rgba(255,200,90,.9); }
+.stat.down .bar i { background: #B23A2A; }
+.stat .d { display: inline-block; animation: dpop .6s cubic-bezier(.3,1.8,.5,1); }
+@keyframes dpop { 0% { transform: scale(2.2); } 100% { transform: scale(1); } }
+.choices button.chosen { animation: chosen .35s ease forwards; }
+@keyframes chosen { 0% { transform: scale(1); } 40% { transform: scale(.96); } 100% { transform: scale(1.02); background: var(--ink); color: var(--bg); } }
+.choices.fading button:not(.chosen) { opacity: .25; transition: opacity .2s; }
+/* 動畫插圖 */
+.sa { width: 100%; height: auto; display: block; }
+.sa .acc { color: #B23A2A; }
+.sa-wave1 { animation: wv 3s linear infinite; } .sa-wave2 { animation: wv 4.2s linear infinite reverse; }
+@keyframes wv { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+.sa-bob { animation: bob 1.6s ease-in-out infinite; transform-origin: 150px 95px; transform-box: view-box; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(8px) rotate(6deg); } }
+.sa-splash circle { animation: spl 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spl { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+.sa-note { animation: note 2.4s ease-out infinite; transform-box: fill-box; }
+@keyframes note { 0% { transform: translateY(20px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-70px) rotate(14deg); opacity: 0; } }
+.sa-key { animation: key 1.2s ease-in-out infinite; } @keyframes key { 0%,100% { fill: transparent; } 50% { fill: currentColor; fill-opacity: .25; } }
+.sa-ray { animation: ray 1.8s ease-out infinite; transform-box: view-box; transform-origin: 150px 95px; }
+@keyframes ray { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.sa-tw { animation: tw 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes tw { 0%,100% { transform: scale(.4); opacity: .3; } 50% { transform: scale(1.2); opacity: 1; } }
+.sa-ring { animation: ring .12s linear infinite; transform-box: fill-box; transform-origin: center; } @keyframes ring { 0% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } 100% { transform: rotate(-5deg); } }
+.sa-bub { animation: bub .5s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: left center; } @keyframes bub { from { transform: scale(0); } to { transform: scale(1); } }
+.sa-paw { opacity: 0; animation: paw 3s infinite; } @keyframes paw { 0% { opacity: 0; } 8% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.sa-snow circle { animation: snow 3.2s linear infinite; } @keyframes snow { from { transform: translateY(-30px); } to { transform: translateY(210px); } }
+.sa-speed { animation: spd .5s linear infinite; } @keyframes spd { from { transform: translateX(80px); } to { transform: translateX(-80px); } }
+.sa-quake { animation: shake .4s linear infinite; transform-box: view-box; }
+.sa-crack { stroke-dasharray: 260; stroke-dashoffset: 260; animation: draw 1.6s .4s ease forwards; } @keyframes draw { to { stroke-dashoffset: 0; } }
+.sa-lamp { animation: lamp 1s ease-in-out infinite; transform-box: view-box; transform-origin: 150px 0; } @keyframes lamp { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+.sa-rain line { animation: rain .55s linear infinite; } @keyframes rain { from { transform: translate(10px, -40px); } to { transform: translate(-10px, 200px); } }
+.sa-bolt { opacity: 0; animation: bolt 2.6s infinite; } @keyframes bolt { 0%,58%,64%,70%,100% { opacity: 0; } 60%,67% { opacity: 1; } }
+.sa-flash { opacity: 0; animation: bolt 2.6s infinite; }
+.sa-flap { animation: flap 1.2s .3s ease forwards; transform-box: view-box; transform-origin: 150px 92px; } @keyframes flap { to { transform: scaleY(-1); } }
+.sa-letter { animation: lett 1.4s 1s cubic-bezier(.3,1.3,.5,1) both; } @keyframes lett { from { transform: translateY(40px); } to { transform: translateY(-34px); } }
+.sa-cloud { animation: cl 5s linear infinite; } @keyframes cl { from { transform: translateX(120px); } to { transform: translateX(-160px); } }
+.sa-call { animation: call .9s steps(1) infinite; } @keyframes call { 50% { fill: transparent; } }
+.sa-stampin { animation: stampin2 .5s 1s cubic-bezier(.3,1.7,.5,1) both; transform-box: view-box; transform-origin: 150px 100px; } @keyframes stampin2 { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 100% { transform: rotate(-12deg); opacity: 1; } }
+.sa-line { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 2.2s ease forwards; }
+.sa-blinkeye { animation: eye 3s infinite; transform-box: fill-box; transform-origin: center; } @keyframes eye { 0%,44%,52%,100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+.sa-dark { animation: dark 2.4s ease forwards; } @keyframes dark { 0%,20% { opacity: 0; } 25% { opacity: .9; } 30% { opacity: .2; } 36%,100% { opacity: .92; } }
+.sa-flame { animation: flame .25s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom center; } @keyframes flame { from { transform: scale(1, 1) rotate(-3deg); } to { transform: scale(.9, 1.12) rotate(3deg); } }
+.sa-candle { opacity: 0; animation: pfade .8s 1.6s forwards; }
+.sa-fog { animation: fog 6s ease-in-out infinite alternate; } .sa-fog2 { animation: fog 8s ease-in-out infinite alternate-reverse; } @keyframes fog { from { transform: translateX(-50px); } to { transform: translateX(50px); } }
+.sa-heart { animation: hb .8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes hb { 0%,100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+.sa-ecg { stroke-dasharray: 600; animation: ecg 1.6s linear infinite; } @keyframes ecg { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .shake, .shake-big, .sa-quake, .sflash b { animation: none !important; } }
+
+.msgbox { width: 100%; box-sizing: border-box; min-height: 92px; font-family: var(--f-story); font-size: 17px; line-height: 1.6; color: #F6ECDD; background: rgba(246,236,221,.08); border: 1.5px solid rgba(246,236,221,.4); border-radius: 12px; padding: 12px; resize: none; }
+.msgbox::placeholder { color: rgba(246,236,221,.4); }
+.msgcount { align-self: flex-end; font-size: 12.5px; color: rgba(246,236,221,.55); margin-top: -8px; }
+.qrmsg { margin: -6px 0 0; font-family: var(--f-story); font-size: 16px; line-height: 1.6; color: #F3C77A; }
+.qrlay .qrbtns button.qrgo { background: #F6ECDD; color: #1C1814; border-color: #F6ECDD; }
+
+/* 停一停：整頁轉成夜色，提示大家放低電話傾一傾 */
+html.pzmode, html.pzmode body { background: #15110E; color: #F6ECDD; }
+html.pzmode body { background-image: radial-gradient(ellipse at 50% 32%, rgba(243,185,95,.16), rgba(21,17,14,0) 62%); background-attachment: fixed; }
+.pzscreen { min-height: calc(100vh - 40px); display: flex; flex-direction: column; gap: 18px; padding-bottom: 28px; animation: pfade .9s ease both; }
+.pzscreen .meta { color: rgba(246,236,221,.5); }
+.pzscreen .who { border-color: rgba(246,236,221,.3); color: rgba(246,236,221,.7); }
+.pausewrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 4px; }
+.pausewrap .pz { width: 150px; height: 150px; }
+.pz .ring { transform-origin: 75px 75px; animation: breathe 5s ease-in-out infinite; }
+.pz .ring2 { transform-origin: 75px 75px; animation: breathe 5s 1.2s ease-in-out infinite; }
+.pz .ring3 { transform-origin: 75px 75px; animation: breathe 5s 2.4s ease-in-out infinite; }
+@keyframes breathe { 0%,100% { transform: scale(.78); opacity: .25; } 50% { transform: scale(1.06); opacity: .9; } }
+.pchip { font-size: 13px; letter-spacing: .24em; color: #F3C77A; border: 1px solid rgba(243,199,122,.6); border-radius: 999px; padding: 3px 14px; }
+.pausewrap .pbig { margin: 0; font-family: var(--f-story); font-size: 40px; font-weight: 700; letter-spacing: .3em; color: #F3C77A; text-shadow: 0 0 24px rgba(243,185,95,.45); }
+.pausewrap .ptext { margin: 0; font-family: var(--f-story); font-size: 16px; line-height: 1.7; color: rgba(246,236,221,.65); }
+.pausewrap .pq { margin: 4px 0 0; padding: 18px 16px; border-top: 1px solid rgba(243,199,122,.35); border-bottom: 1px solid rgba(243,199,122,.35); font-family: var(--f-story); font-size: 24px; line-height: 1.6; font-weight: 700; color: #FFF7E8; animation: pfade 1.4s .5s both; }
+.pausewrap .phint { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: rgba(246,236,221,.7); animation: pfade 1s 1.4s both; }
+.pausewrap .phint svg { width: 26px; height: 26px; flex-shrink: 0; }
+.slide { position: relative; height: 64px; border-radius: 32px; background: rgba(246,236,221,.08); border: 1px solid rgba(246,236,221,.22); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; animation: pfade 1s 2s both; }
+.slide .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 64px; border-radius: 32px; background: linear-gradient(90deg, rgba(243,185,95,.15), rgba(243,185,95,.45)); }
+.slide .lab { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding-left: 56px; font-size: 15px; letter-spacing: .04em; color: transparent; background: linear-gradient(90deg, rgba(246,236,221,.45) 0%, rgba(246,236,221,.45) 40%, #FFF7E8 50%, rgba(246,236,221,.45) 60%, rgba(246,236,221,.45) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: shine 2.6s linear infinite; pointer-events: none; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.slide .knob { position: absolute; left: 4px; top: 4px; width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 50%; border: 0; background: #F3C77A; color: #15110E; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 22px rgba(243,185,95,.55); cursor: grab; touch-action: none; }
+.slide .knob svg { width: 26px; height: 26px; }
+.slide.done .knob { background: #FFF7E8; }
+@media (prefers-reduced-motion: reduce) { .slide .lab { animation: none; color: rgba(246,236,221,.8); background: none; } }
+.msgwarn { margin: -4px 0 0; font-size: 14px; color: #F3A08F; }
+.mbprev { width: 100%; box-sizing: border-box; min-height: 74px; display: block; text-align: center; padding: 18px 14px; border-radius: 14px; background: rgba(246,236,221,.07); border: 1px solid rgba(243,199,122,.35); font-family: var(--f-story); font-size: 20px; line-height: 1.6; color: #F3C77A; }
+.mbprev b { font-weight: 700; color: #FFF7E8; animation: pfade .4s ease both; }
+.mbprev i { font-style: normal; color: rgba(246,236,221,.3); letter-spacing: .1em; }
+.mbstep { align-self: flex-start; display: flex; gap: 10px; align-items: center; font-size: 15px; color: rgba(246,236,221,.85); }
+.mbstep span { font-size: 12px; letter-spacing: .1em; color: #15110E; background: #F3C77A; border-radius: 999px; padding: 1px 9px; }
+.mbopts { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.qrlay .mbopts button.mbopt { flex: 1 1 calc(50% - 8px); min-height: 52px; text-align: center; font-family: var(--f-story); font-size: 16.5px; color: #FFF7E8; background: rgba(246,236,221,.06); border: 1px solid rgba(246,236,221,.35); border-radius: 12px; animation: pop .3s ease-out both; }
+.qrlay .mbopts button.mbopt:active { background: rgba(243,199,122,.3); }
+/* ---------- 小遊戲 ---------- */
+.minichip { align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; letter-spacing: .12em; padding: 3px 12px; border-radius: 999px; color: #fff; background: #2F6E8E; animation: pop .4s ease-out; }
+.howto { background: var(--card); border: 1.5px dashed #2F6E8E; border-radius: 12px; padding: 10px 12px; font-size: 14.5px; line-height: 1.6; }
+.howto b { color: #2F6E8E; font-weight: 400; letter-spacing: .08em; font-size: 12px; display: block; }
+button.mstart { background: #2F6E8E; border-color: #2F6E8E; color: #fff; text-align: center; font-size: 17px; }
+button.mskip { border: 0; min-height: 36px; font-size: 13.5px; color: var(--muted); text-decoration: underline; text-align: center; background: transparent; }
+.minis { gap: 12px; user-select: none; -webkit-user-select: none; }
+.mhud { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mhud b { color: var(--ink); font-size: 18px; }
+.mhud .hot { color: #B23A2A; animation: blink .5s infinite; }
+.mcount { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; font-family: var(--f-story); font-size: 90px; font-weight: 700; color: #2F6E8E; background: rgba(242,230,204,.55); pointer-events: none; animation: pop .3s ease-out; }
+.otip { margin: 0; text-align: center; font-size: 14px; color: var(--muted); }
+/* 八達通 */
+.oct { position: relative; height: 60vh; min-height: 380px; border-radius: 16px; background: linear-gradient(#E9E2D2, #D8CDB6); overflow: hidden; touch-action: manipulation; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 0 12px; }
+.oct .gate { position: relative; height: 130px; margin: 0 22px; overflow: hidden; }
+.oct .cab { position: absolute; top: 10px; bottom: 0; width: 22%; background: linear-gradient(#B9BCC2, #8E939B); border-radius: 10px 10px 0 0; z-index: 2; }
+.oct .cab.l { left: 0; } .oct .cab.r { right: 0; }
+.oct .cab i { position: absolute; top: 14px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #3BC45A; box-shadow: 0 0 10px #3BC45A; }
+.oct .flap { position: absolute; top: 48px; width: 30%; height: 54px; background: #C9433A; border-radius: 8px; transition: transform .22s ease; z-index: 1; box-shadow: inset 0 -6px 0 rgba(0,0,0,.15); }
+.oct .flap.l { left: 20%; } .oct .flap.r { right: 20%; }
+.oct.open .flap.l { transform: translateX(-100%); } .oct.open .flap.r { transform: translateX(100%); }
+.oct .glab { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); font-size: 13px; color: #5D5A55; letter-spacing: .1em; }
+.oct.nope .gate { animation: shake .3s; }
+.oct .track { position: relative; height: 130px; margin: 0 26px; }
+.oct .pad { position: absolute; left: 50%; top: 50%; width: 22%; height: 96px; transform: translate(-50%, -50%); border-radius: 14px; background: #F2C230; box-shadow: 0 0 0 4px rgba(242,194,48,.35); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #5A4500; letter-spacing: -.1em; }
+.oct .ocard { position: absolute; top: 50%; width: 92px; height: 58px; transform: translate(-50%, -50%) rotate(-6deg); border-radius: 8px; background: linear-gradient(135deg, #2D6FB8, #1E4E86); box-shadow: 0 6px 14px rgba(0,0,0,.25); display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px 8px; box-sizing: border-box; color: #fff; font-size: 13px; }
+.oct .olight { align-self: center; width: 28px; height: 28px; border-radius: 50%; background: #777; box-shadow: inset 0 0 0 3px rgba(0,0,0,.15); }
+.oct .olight.ok { background: #3BC45A; box-shadow: 0 0 22px #3BC45A; } .oct .olight.bad { background: #E0463A; box-shadow: 0 0 22px #E0463A; }
+/* 貼窗 */
+.tape { --dark: 0; position: relative; border-radius: 16px; overflow: hidden; padding: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; background: #9DB4C0; }
+.tape .sky { position: absolute; inset: 0; background: #2C3440; opacity: var(--dark); }
+.tape .rain { position: absolute; inset: 0; opacity: 0; background-image: repeating-linear-gradient(105deg, rgba(255,255,255,.0) 0 14px, rgba(255,255,255,.35) 14px 16px); background-size: 200% 200%; animation: rainmv .45s linear infinite; pointer-events: none; }
+@keyframes rainmv { from { background-position: 0 0; } to { background-position: -40px 120px; } }
+.tape .win { position: relative; width: min(84vw, 330px); color: #F4EEE2; touch-action: none; animation: wobble 1.6s ease-in-out infinite; }
+.tape .win.next { animation: slideout .38s ease forwards; }
+@keyframes wobble { 0%,100% { transform: rotate(-.4deg); } 50% { transform: rotate(.6deg); } }
+@keyframes slideout { to { transform: translateX(-120%); opacity: 0; } }
+.tline { stroke: #E9D9A8; stroke-width: 26; stroke-linecap: butt; opacity: .92; stroke-dasharray: 370; stroke-dashoffset: 370; animation: draw .25s ease forwards; }
+.tape .otip { position: relative; color: #fff; }
+.tbanner { position: relative; background: #B23A2A; color: #fff; font-size: 14px; padding: 4px 12px; border-radius: 8px; animation: blink .8s infinite; }
+/* 執行李 */
+.pack { display: flex; flex-direction: column; gap: 12px; }
+.pbag { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pbag.nope { animation: shake .4s; border-color: #B23A2A; }
+.pbt { display: flex; justify-content: space-between; font-size: 15px; } .pbt b { font-variant-numeric: tabular-nums; }
+.pbarw { height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; }
+.pbarw i { display: block; height: 100%; background: #2F6E8E; transition: width .25s ease; } .pbarw i.full { background: #B23A2A; }
+.pbag small { font-size: 12px; color: var(--muted); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+button.pitem { min-height: 96px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; border-width: 1.5px; border-color: var(--line); background: var(--card); }
+button.pitem .pe { font-size: 28px; line-height: 1.1; } button.pitem .pn { font-size: 13px; line-height: 1.3; } button.pitem .pw { font-size: 11.5px; color: var(--muted); }
+button.pitem.in { border-color: #2F6E8E; background: rgba(47,110,142,.14); box-shadow: inset 0 0 0 2px #2F6E8E; }
+button.pitem.in .pw::before { content: '✓ '; color: #2F6E8E; }
+button.pclose { text-align: center; }
+/* 剷雪 */
+.snow { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.snow canvas { width: min(88vw, 360px); height: auto; border-radius: 14px; touch-action: none; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.shelp { position: absolute; top: 12px; background: #2F6E8E; color: #fff; font-size: 14px; padding: 4px 12px; border-radius: 8px; animation: pop .4s ease-out; }
 </style>
 
 </head>
@@ -180,6 +366,8 @@ function shareDecode(code) {
     var p = { code: SHARE_PREFIX + body[0], cn: String(a[0]).slice(0, 8), en: String(a[1] || '').slice(0, 16), b: +a[2], d: +a[3], my: +a[4], mm: +a[5], ci: +a[6], moments: [] };
     if (!(p.b >= 1980 && p.b <= 2010 && p.my >= 2015 && p.my <= 2026 && p.d >= 0 && p.d < DIST_LIST.length && p.ci >= 0 && p.ci < CITY_LIST.length)) return null;
     p.dist = DIST_LIST[p.d]; p.city = CITY_LIST[p.ci];
+    if (a.length > 7 && Array.isArray(a[a.length - 1])) { p.msg = msgBuild(a.pop()); }
+    else if (a.length > 7 && typeof a[a.length - 1] === 'string') { p.msg = String(a.pop()).replace(/\s+/g, ' ').slice(0, 40); }
     for (var k = 7; k + 1 < a.length && p.moments.length < 6; k += 2) {
       var t = TITLES[+a[k + 1]];
       if (t && +a[k] >= p.b && +a[k] <= 2026) p.moments.push([+a[k], t]);
@@ -384,9 +572,9 @@ function buildSteps(c) {
   at(b + 8, 9, 0, function (c) {
     return { title: '興趣班', text: '學校派了興趣班的報名表，你拿回家給媽媽看。',
       choices: [
-        { t: '學鋼琴', lock: c.st.res < 55 ? '學費太貴' : '', fx: function (c) { c.p.hobby = 'piano'; add(c, { abi: 4, res: -3 }); }, r: '每個星期六早上，你都去老師家練琴。' },
-        { t: '學游泳', lock: c.st.res < 35 ? '學費太貴' : '', fx: function (c) { c.p.hobby = 'swim'; add(c, { hea: 4, res: -2 }); }, r: '暑假，你在公眾泳池學會了自由式。' },
-        { t: '學奧數', lock: c.st.res < 45 ? '學費太貴' : '', fx: function (c) { c.p.hobby = 'math'; add(c, { abi: 5, res: -2 }); }, r: '你開始喜歡解難題。' },
+        { t: '學鋼琴', stretch: 45, fx: function (c) { c.p.hobby = 'piano'; add(c, { abi: 4, res: -3 }); }, r: '每個星期六早上，你都去老師家練琴。' },
+        { t: '學游泳', stretch: 28, fx: function (c) { c.p.hobby = 'swim'; add(c, { hea: 4, res: -2 }); }, r: '暑假，你在公眾泳池學會了自由式。' },
+        { t: '學奧數', stretch: 38, fx: function (c) { c.p.hobby = 'math'; add(c, { abi: 5, res: -2 }); }, r: '你開始喜歡解難題。' },
         { t: '不報了，放學去公園玩', fx: function (c) { c.p.hobby = 'park'; add(c, { rel: 3, hea: 2 }); }, r: '你在公園認識了一班一起踢波的朋友。' }
       ] };
   });
@@ -409,8 +597,8 @@ function buildSteps(c) {
     return { title: '升中派位', text: '小六那年，你在派位中被編入第' + bandText + '組別。',
       choices: [
         { t: '等統一派位結果', fx: function (c) { c.secondary = schoolPick(c, 's'); }, r: function (c) { return '你派到' + c.secondary + '。'; } },
-        { t: '報讀直資中學', lock: c.st.res < 60 ? '學費太貴' : '', fx: function (c) { c.p.school = 'dss'; c.secondary = schoolPick(c, 'd'); add(c, { res: -6, abi: 3 }); }, r: function (c) { return '你考入了' + c.secondary + '。'; } },
-        { t: '報讀國際學校', lock: c.st.res < 80 ? '家庭負擔不起' : '', fx: function (c) { c.p.school = 'intl'; c.secondary = schoolPick(c, 'i'); add(c, { res: -12, abi: 5 }); }, r: function (c) { return '你入讀' + c.secondary + '，開始用英文上課。'; } }
+        { t: '報讀直資中學', stretch: 48, fx: function (c) { c.p.school = 'dss'; c.secondary = schoolPick(c, 'd'); add(c, { res: -6, abi: 3 }); }, r: function (c) { return '你考入了' + c.secondary + '。'; } },
+        { t: '報讀國際學校', stretch: 72, fx: function (c) { c.p.school = 'intl'; c.secondary = schoolPick(c, 'i'); add(c, { res: -12, abi: 5 }); }, r: function (c) { return '你入讀' + c.secondary + '，開始用英文上課。'; } }
       ] };
   });
   at(b + 13, 10, 0, function (c) {
@@ -432,8 +620,8 @@ function buildSteps(c) {
   at(b + 15, 2, 0, function (c) {
     return { title: '補習', text: '身邊同學個個都去補習，你也開始緊張。',
       choices: [
-        { t: '報名師補習', lock: c.st.res < 55 ? '學費太貴' : '', fx: function (c) { c.p.tutor = 'star'; add(c, { abi: 6, res: -5 }); }, r: '你每星期坐在幾百人的補習室，看著大螢幕上課。' },
-        { t: '小組補習', lock: c.st.res < 35 ? '學費太貴' : '', fx: function (c) { c.p.tutor = 'group'; add(c, { abi: 4, res: -3 }); }, r: '補習老師是一個大學生，教得很仔細。' },
+        { t: '報名師補習', stretch: 46, fx: function (c) { c.p.tutor = 'star'; add(c, { abi: 6, res: -5 }); }, r: '你每星期坐在幾百人的補習室，看著大螢幕上課。' },
+        { t: '小組補習', stretch: 28, fx: function (c) { c.p.tutor = 'group'; add(c, { abi: 4, res: -3 }); }, r: '補習老師是一個大學生，教得很仔細。' },
         { t: '不補了，自己溫', fx: function (c) { c.p.tutor = 'self'; add(c, { abi: 1, hea: 1 }); }, r: '你在自修室一直溫到關門。' }
       ] };
   });
@@ -471,7 +659,7 @@ function buildSteps(c) {
         var m = MAJORS[k];
         return { t: '讀' + m.label, lock: c.score < m.need ? '成績不夠' : '', fx: function (c) { c.major = k; }, r: '你開始讀' + m.label + '。' };
       });
-      ch.push({ t: '到海外讀大學', lock: c.st.res < 80 ? '家庭負擔不起' : '', fx: function (c) { c.major = pick(['biz', 'eng', 'it', 'arts']); c.overseas = true; add(c, { res: -15, abi: 6 }); },
+      ch.push({ t: '到海外讀大學', stretch: 72, fx: function (c) { c.major = pick(['biz', 'eng', 'it', 'arts']); c.overseas = true; add(c, { res: -15, abi: 6 }); },
         r: function (c) { return '你到英國讀' + MAJORS[c.major].label + '，第一次自己一個人在外地生活。'; } });
       return { title: '選科', text: '你要決定讀甚麼。', choices: ch };
     }
@@ -537,10 +725,12 @@ function buildSteps(c) {
   });
   at(2008, 10, 1, function (c) {
     var t = { '基層': '金融海嘯，爸爸的公司裁員，家裡開始節省開支。', '文職': '金融海嘯，爸爸的公司裁員，家裡開始節省開支。',
-      '專業': '金融海嘯，爸爸買的股票大跌，家裡開始節省開支。', '自僱': '金融海嘯，街上的人少了，家裡的生意差了很多。' }[c.pjob];
+      '專業': '金融海嘯，爸爸買的股票大跌了一截。大人們在飯桌上談了幾晚，生活倒沒有太大改變。', '自僱': '金融海嘯，街上的人少了，家裡的生意差了很多。' }[c.pjob];
+    if (c.pjob === '文職' && chance(0.5)) t = '金融海嘯，新聞每天都在講裁員。爸爸的公司暫時沒事，但他每晚都看財經新聞看到很夜。';
     if (c.single) t = t.replace('爸爸', '媽媽');
     return { title: '金融海嘯', art: 'suitcase', cap: '2008 · 收起的旅行箱', text: t,
-      say: [[c.single ? '媽媽' : '爸爸', '今年暑假唔去旅行喇。']], fx: function (c) { add(c, { res: -4 }); } };
+      say: /節省|差了/.test(t) ? [[c.single ? '媽媽' : '爸爸', '今年暑假唔去旅行喇。']] : [[c.single ? '媽媽' : '爸爸', '唔使擔心，食飯先。']],
+      fx: function (c) { add(c, { res: /節省|差了/.test(t) ? -4 : -1 }); } };
   });
   if (!FELLOW) at(2020, 2, 1, function (c) {
     var age = 2020 - c.b;
@@ -598,12 +788,12 @@ function buildSteps(c) {
     var before = c.K0 < 2025 * 12 + 2;
     var ch = [
       { t: '工作簽證', lock: !postSec ? '沒有大專學歷' : !before ? '申請已於2025年2月截止' : '', fx: function (c) { c.path = 'work'; }, r: '你申請了開放式工作簽證，到埗後可以工作。' },
-      { t: '讀書簽證', lock: c.st.res < 50 ? '學費負擔不起' : '', fx: function (c) { c.path = 'study'; add(c, { res: -12 }); }, r: '你報讀了一個兩年的學院課程。' },
+      { t: '讀書簽證', lock: c.st.res < 44 ? '學費負擔不起' : '', fx: function (c) { c.path = 'study'; add(c, { res: -8 }); }, r: '你報讀了一個兩年的學院課程。' },
       { t: '隨家人', lock: !c.f.familyCA ? '沒有符合條件的家人' : '', fx: function (c) { c.path = 'family'; }, r: '你以家屬身份，跟親戚一起申請。' },
       { t: '一般移民途徑', lock: !(c.edu === 'uni' && c.st.abi >= 72) ? '學歷和英文要求很高' : '', fx: function (c) { c.path = 'express'; add(c, { res: -4 }); }, r: '你的學歷和英文分數都達標，申請獲批。' }
     ];
     var open = ch.filter(function (x) { return !x.lock; }).length;
-    if (!open) ch.push({ t: '向家人借錢讀書', fx: function (c) { c.path = 'loan'; add(c, { res: -15, rel: -2 }); }, r: '家人借錢給你交學費，你報讀了一個兩年的學院課程。' });
+    if (!open) ch.push({ t: '向家人借錢讀書', fx: function (c) { c.path = 'loan'; add(c, { res: -9, rel: -2 }); }, r: '家人借錢給你交學費，你報讀了一個兩年的學院課程。' });
     return { title: '移民途徑', why: c.f.pathWhy || '', text: '你要決定用甚麼方法去加拿大。', choices: ch };
   });
   atF(6, function (c) {
@@ -639,8 +829,8 @@ function buildSteps(c) {
   var K0 = c.K0;
   function atK(k, o, f) { if (k <= END) S.push({ k: k, o: o, f: f }); }
   atK(K0 + 0.1, 1, function (c) {
-    var room = c.st.res < 50 ? '地庫房間' : '一房單位';
-    var rent = { '多倫多': 10, '溫哥華': 14, '卡加利': 5 }[c.city] || 8;
+    var room = c.st.res < 38 ? '地庫房間' : '一房單位';
+    var rent = { '多倫多': 6, '溫哥華': 8, '卡加利': 4 }[c.city] || 6;
     var whyL = [];
     if (c.p.salary === 'save' && c.st.res >= 50) whyL.push('你出來工作後一直有儲錢');
     if (c.p.salary === 'spend') whyL.push('你出來工作後沒有儲甚麼錢');
@@ -656,7 +846,7 @@ function buildSteps(c) {
     var ch = [{ t: '先做著，慢慢再算', fx: function (c) { c.p.g2 = 'stay'; add(c, { res: 4 }); }, r: '你學會了很多英文的貨品名稱。' }];
     if (c.licGot) ch.push({ t: '一邊工作，一邊重讀考牌', fx: function (c) { c.f.relicense = true; c.p.g2 = 'relic'; add(c, { hea: -4, abi: 4 }); }, r: '你下班後溫書到深夜，要兩三年才可以考回資格。' });
     else ch.push({ t: '一邊工作，一邊進修', fx: function (c) { c.p.g2 = 'study'; add(c, { hea: -3, abi: 3 }); }, r: '你報讀了夜間課程。' });
-    ch.push({ t: '辭工，專心找本行工作', lock: c.st.res < 55 ? '資源不足' : '', fx: function (c) { c.p.g2 = 'quit'; add(c, { res: -8, abi: 3 }); }, r: '你寄出了幾十封求職信。' });
+    ch.push({ t: '辭工，專心找本行工作', lock: c.st.res < 45 ? '資源不足' : '', fx: function (c) { c.p.g2 = 'quit'; add(c, { res: -8, abi: 3 }); }, r: '你寄出了幾十封求職信。' });
     return { title: '第一份工', art: 'gloves', cap: '第一份工', text: t,
       say: [['主管', c.en + ', aisle 5 next, please.']], choices: ch, f: function (c) { c.f.survival = true; } };
   });
@@ -837,8 +1027,315 @@ function insertStep(st) {
   __steps.splice(i, 0, st);
 }
 
+/* ---------- 小遊戲：八達通、打風前貼窗、執行李、剷雪 ---------- */
+var PACK_ITEMS = [
+  { id: 'rice', n: '電飯煲', e: '🍚', w: 5 }, { id: 'album', n: '家庭相簿', e: '📷', w: 2 }, { id: 'scarf', n: '媽媽織的頸巾', e: '🧣', w: 1 },
+  { id: 'coat', n: '香港的冬天大褸', e: '🧥', w: 3 }, { id: 'tea', n: '港式奶茶茶包', e: '🫖', w: 2 }, { id: 'cake', n: '一盒老婆餅', e: '🥮', w: 1 },
+  { id: 'bible', n: '聖經', e: '📖', w: 1 }, { id: 'oil', n: '驅風油', e: '🧴', w: 1 }, { id: 'uniform', n: '舊校服', e: '👕', w: 1 },
+  { id: 'toy', n: '小時候的公仔', e: '🧸', w: 1 }, { id: 'books', n: '一箱中文書', e: '📚', w: 8 }, { id: 'suit', n: '面試用的西裝', e: '👔', w: 3 }
+];
+var PACK_BASE = 10, PACK_MAX = 23;
+function packed(c, id) { return !!(c.pack && c.pack.indexOf(id) >= 0); }
+function miniSteps(c) {
+  var S = [], END = 2026 * 12 + 11, mum = '媽媽';
+  /* 七歲：第一次自己拍八達通 */
+  S.push({ k: (c.b + 7) * 12 + 10, o: 5.5, f: function (c) {
+    return { mini: 'octopus', title: '自己拍卡入閘', art: 'card', cap: '小童八達通',
+      text: '七歲生日，' + mum + '送了一張小童八達通給你。今天第一次自己拍卡搭地鐵，' + mum + '說要跟在你後面。',
+      how: '八達通會左右擺動，當它經過黃色的感應位置時，立即按一下畫面。連續過五個閘！',
+      done: function (c, s) {
+        if (s >= .8) { add(c, { abi: 2 }); return '「嘟！」「嘟！」……你一連五次都一拍就過，' + mum + '說你比她還快。'; }
+        if (s >= .4) { add(c, { abi: 1 }); return '有一兩次你拍得太早，閘口「嘟嘟」地響。後面的叔叔笑著說：「唔緊要，慢慢嚟。」'; }
+        add(c, { rel: 1 }); return '你拍了好幾次都過不到，' + mum + '笑著拖你的手，一起拍了一下——「嘟」，入閘了。'; } };
+  } });
+  /* 八歲：打風前貼窗 */
+  S.push({ k: (c.b + 8) * 12 + 8, o: 4.9, f: function (c) {
+    return { mini: 'tape', title: '打風前貼窗', art: 'tapewindow', cap: '八號風球前',
+      text: '天文台說今晚會改掛八號風球。' + mum + '拿出一卷膠紙：「快啲幫手，趁未落大雨貼好啲窗！」',
+      how: '在每一扇窗上，用手指由一角劃到對角，貼一個「✕」。要在風雨來到之前貼完四扇窗！',
+      done: function (c, s) {
+        c.f.taped = true;
+        var tail = '（後來你才知道，膠紙其實擋不住大風，最重要是關好窗、遠離窗邊。但你一直記得那個和' + mum + '一起貼窗的下午。）';
+        if (s >= .99) { add(c, { rel: 2, abi: 1 }); return '四扇窗都貼好了，' + mum + '摸摸你的頭。窗外的風開始呼呼地吹。' + tail; }
+        if (s >= .5) { add(c, { rel: 2 }); return '你貼好了幾扇窗，最後一扇由' + mum + '幫你貼完。' + tail; }
+        add(c, { rel: 1 }); return '膠紙黐成一團，' + mum + '笑到彎腰，最後兩個人一起慢慢貼。' + tail; } };
+  } });
+  /* 移民前一晚：執行李 */
+  S.push({ k: c.K0 - 0.5, o: 5.95, f: function (c) {
+    return { mini: 'pack', title: '執行李', art: 'suitcase', cap: '23 公斤',
+      text: '行李箱只可以放 ' + PACK_MAX + ' 公斤，基本的衫褲鞋襪已經佔了 ' + PACK_BASE + ' 公斤。的士明早六點便到，還有甚麼要帶走？',
+      how: '按物品放入或拿出行李箱。不可以超過 ' + PACK_MAX + ' 公斤。的士快到了，你只有 60 秒！',
+      done: function (c, s, items) {
+        c.pack = items || [];
+        var names = PACK_ITEMS.filter(function (x) { return c.pack.indexOf(x.id) >= 0; }).map(function (x) { return x.n; });
+        var w = PACK_BASE + PACK_ITEMS.filter(function (x) { return c.pack.indexOf(x.id) >= 0; }).reduce(function (a, x) { return a + x.w; }, 0);
+        return names.length ? '你帶走了：' + names.join('、') + '。行李箱 ' + w + ' / ' + PACK_MAX + ' 公斤，' + mum + '幫你坐在箱上，才把拉鏈拉好。' : '你只帶了基本的衫褲。行李箱很輕，心卻很重。'; } };
+  } });
+  /* 加拿大的第一場大雪：剷雪 */
+  var ks = c.K0 < 2025 * 12 + 2 ? 2025 * 12 + 2 : (function () { var k = c.K0 + 1; while ((k - 1) % 12 + 1 !== 1) k++; return k; })();
+  if (ks <= END) S.push({ k: ks, o: 4.9, f: function (c) {
+    var feb = ks === 2025 * 12 + 2;
+    return { mini: 'snow', title: feb ? '早上七點的大雪' : '第一場大雪',
+      text: (feb ? '一夜之間下了三十厘米雪。' : '一覺醒來，窗外全白了。') + '車路被雪埋了，巴士二十五秒後就到站，你要剷出一條路！',
+      how: '用手指在雪上來回掃，把雪剷走。雪還在下，要快！剷走八成就成功。',
+      done: function (c, s) {
+        if (s >= .85) { add(c, { hea: 2, abi: 1 }); return '你在巴士到站前剷好了車路，衝上巴士時，司機向你豎起大拇指：「Nice shovelling!」'; }
+        if (s >= .5) { add(c, { hea: 1 }); return '你趕到巴士站時，巴士剛剛開走。你等了下一班，遲了十五分鐘返工，同事遞給你一杯熱咖啡。'; }
+        add(c, { hea: -1, res: -1 }); return '雪越下越大，你剷到一半便放棄了，只好打電話請假。下午鄰居教你：雪要趁鬆的時候剷。'; } };
+  } });
+  /* 行李裡的東西，在加拿大回來找你 */
+  function cb(k, id, f) { if (k <= END) S.push({ k: k, o: 2.5, f: function (c) { if (!c.pack || (id && !packed(c, id))) return null; if (id) { c.packShown = (c.packShown || 0) + 1; if (c.packShown > 4) return null; } return f(c); } }); }
+  cb(c.K0 + 0.15, null, function (c) {
+    return packed(c, 'rice') ? { title: '第一晚的白飯', art: 'noodle', text: '你從行李箱拿出電飯煲，在空蕩蕩的房間煲了一煲白飯，配一罐豆豉鯪魚。白飯的香味，令房間一下子變得像家。', fx: function (c) { add(c, { hea: 2 }); } }
+      : { title: '第一晚的杯麵', text: '第一晚，你在便利店買了一個杯麵。原來在這裡，買一個電飯煲要等到星期六才有車去商場。', fx: function (c) { add(c, { hea: -1 }); } };
+  });
+  cb(c.K0 + 0.3, 'cake', function () { return { title: '一盒老婆餅', text: '你把從香港帶來的老婆餅送給業主。第二天，業主太太拿了一盤自己焗的曲奇來敲門：「Thank you! What is this called again?」', fx: function (c) { add(c, { rel: 2 }); } }; });
+  cb(c.K0 + 0.4, 'toy', function () { return { title: '小時候的公仔', text: '第一晚睡不著，你從行李箱拿出那隻舊公仔，放在枕頭旁邊。它的毛已經有點硬，但有一陣熟悉的味道。', fx: function (c) { add(c, { hea: 1 }); } }; });
+  cb(c.K0 + 0.6, 'bible', function () { return { title: '新房間的第一個早上', text: '你在新房間的窗邊翻開聖經，書頁裡夾著一張香港教會的週刊。陽光照進來，你讀了一章，才開始拆其他行李。' }; });
+  cb(c.K0 + 1.2, 'suit', function () { return { title: '面試的西裝', text: '第一次在多倫多面試，你穿上從香港帶來的西裝。經理說：「You look sharp.」你心裡想：幸好帶了它。', fx: function (c) { add(c, { abi: 1, res: 1 }); } }; });
+  cb(c.K0 + 2, 'tea', function () { return { title: '港式奶茶', text: '你在公司茶水間用茶包沖了一杯港式奶茶，同事好奇地試了一口：「Wow, that\'s strong!」從此每個星期五，大家都要你沖奶茶。', fx: function (c) { add(c, { rel: 2 }); } }; });
+  cb(c.K0 + 3, 'album', function () { return { title: '想家的晚上', text: '一個下雨的晚上，你打開家庭相簿：婆婆的生日、畢業禮、維港的煙花。你拍了幾張相傳給家人，大家在群組裡講了一整晚。', fx: function (c) { add(c, { rel: 2, hea: 1 }); } }; });
+  cb(c.K0 + 4, 'oil', function () { return { title: '驅風油的味道', text: '你頭痛了一整天，搽了一點從香港帶來的驅風油。整個房間都是香港的味道，你好像聽到媽媽說：「搽完早啲瞓。」', fx: function (c) { add(c, { hea: 1 }); } }; });
+  cb(c.K0 + 5, 'books', function () { return { title: '一箱中文書', text: '冬天的晚上很長，你一本一本重讀從香港帶來的書。同事知道後，問可不可以借你的中文書給他的女兒學中文。', fx: function (c) { add(c, { abi: 1, rel: 1 }); } }; });
+  cb(c.K0 + 6, 'uniform', function () { return { title: '舊校服', text: '整理衣櫃時，你找到那件舊校服，口袋裡還有一張中學同學寫給你的紙條。你拍了一張相傳給他，他回覆：「你竟然帶咗去加拿大？！」', fx: function (c) { add(c, { rel: 2 }); } }; });
+  var kw = (function () { var k = c.K0 + 1; while ([11, 12].indexOf((k - 1) % 12 + 1) < 0) k++; return k; })();
+  cb(kw, null, function (c) {
+    if (packed(c, 'scarf')) return { title: '媽媽織的頸巾', text: '第一次零下十度，你圍上媽媽織的頸巾。走在雪地上，頸巾裡好像還有家裡的味道。', fx: function (c) { add(c, { hea: 2, rel: 1 }); } };
+    if (packed(c, 'coat')) return { title: '香港的大褸', text: '第一次零下十度，你穿上從香港帶來的「最厚」大褸，五分鐘後已經冷到手指發痛。你終於明白，為甚麼大家都叫你在這裡買羽絨。', fx: function (c) { add(c, { res: -1 }); } };
+    return null;
+  });
+  return S;
+}
+/* ---------- 停一停：在人生節點停下來，問一條可以和身邊的人分享的問題 ---------- */
+function pauseSteps(c) {
+  var him = c.sex === 'F' ? '她' : '他', END = 2026 * 12 + 11, S = [];
+  function P(k, o, label, text, qs) { S.push({ k: k, o: o, f: function () { return { pause: label, title: '停一停', text: text, q: pick(qs), btn: '繼續' + c.cn + '的人生' }; } }); }
+  P((c.b + 6) * 12 + 10, 9, '六歲', c.cn + '六歲了，在' + c.dist + '長大。每天放學，' + him + '都有說不完的話。',
+    ['你六歲的時候，最喜歡做的一件事是甚麼？', '小時候，誰最常照顧你？你記得他們為你做過的一件小事嗎？', '如果可以對六歲的自己講一句說話，你會講甚麼？']);
+  P((c.b + 15) * 12 + 3, 9, '十五歲', c.cn + '十五歲了，每天背著沉甸甸的書包上學，開始想自己將來要做甚麼。',
+    ['十五歲的你，最大的煩惱是甚麼？現在回頭看，又覺得怎樣？', '中學時，有沒有一個人改變了你？', '十五歲時的夢想，你現在還記得嗎？']);
+  P(c.K0 - 0.5, 5.9, '離開前一晚', '明天，' + c.cn + '便要離開香港了。行李箱已經合上，房間突然變得很空。',
+    ['如果明天要離開香港，你最捨不得的是甚麼？', '離開前，你最想再去一次香港哪一個地方？', '有沒有一個人，你想在離開前好好跟他說一聲多謝？']);
+  var kc = Math.min(c.K0 + 12, END - 1), mon = Math.round(kc - c.K0);
+  if (mon >= 4) P(kc, 50, '在多倫多' + (mon >= 12 ? '一年' : mon + '個月'), c.cn + '在多倫多生活了' + (mon >= 12 ? '一年' : mon + '個月') + '。窗外的街道，慢慢變得熟悉。',
+    ['在一個新地方，甚麼會令你覺得「這裡是家」？', '如果身邊有一個剛剛來到的人，你可以為他做甚麼？', '離開了熟悉的地方，你學會了甚麼？']);
+  return S;
+}
+/* 留言過濾：擋下明顯的粗口；大螢幕另有人手審閱 */
+var MSG_BAD = ['屌', '𨳒', '撚', '閪', '𨶙', '𨳊', '𨳍', '柒頭', '柒線', '仆街', '冚家', '戇鳩', '戇居', 'on9', 'dllm', 'diu', 'fuck', 'fuk', 'shit', 'bitch', 'cunt', 'dick', 'asshole', '死全家', '去死', '收皮', '廢柴', '白痴', '白癡', '低能', '弱智'];
+function msgFlag(s) {
+  var t = String(s || '').toLowerCase().replace(/[\s.,，。、!！?？~～*\-_]/g, '');
+  for (var i = 0; i < MSG_BAD.length; i++) if (t.indexOf(MSG_BAD[i]) >= 0) return true;
+  return false;
+}
+/* 對角色說的一句話：由三組小句砌成，代碼只傳編號，QR 碼細、掃得快，也不會出現不合適的字 */
+var MSG_A = ['辛苦你了，', '多謝你，', '唔好怕，', '記住，', '去到多倫多，'];
+var MSG_B = [['你做得好好。', '一路走嚟唔容易。', '記得照顧好自己。', '可以停一停，抖一抖。'],
+  ['一直冇放棄。', '勇敢咁行咗呢一步。', '一直陪住屋企人。', '成為咗今日嘅你。'],
+  ['你唔係一個人。', '前面有人等緊你。', '慢慢嚟，唔使急。', '神一直同你一齊。'],
+  ['你係被愛嘅。', '香港永遠係你屋企。', '你比你想像中勇敢。', '有需要就出聲。'],
+  ['都要食飽著暖。', '記得打電話返屋企。', '搵一班好朋友。', '新嘅地方都可以係家。']];
+var MSG_C = ['', '加油！', '我哋撐你！', '願主祝福你。', '下次一齊飲茶！', '保重。'];
+function msgBuild(ix) {
+  if (!Array.isArray(ix)) return '';
+  var a = ix[0] | 0, b = ix[1] | 0, c = ix[2] | 0;
+  if (!MSG_A[a] || !MSG_B[a][b] || MSG_C[c] == null) return '';
+  return MSG_A[a] + MSG_B[a][b] + MSG_C[c];
+}
+/* 傳到大螢幕的代碼，最後可以附上一句對角色說的話 */
+var MSG_MAX = 30;
+function shareWithMsg(c, ix) {
+  var code = shareEncode(c);
+  if (!msgBuild(ix)) return code;
+  var a = JSON.parse(b64uDec(code.slice(SHARE_PREFIX.length))); a.push([ix[0] | 0, ix[1] | 0, ix[2] | 0]);
+  return SHARE_PREFIX + b64uEnc(JSON.stringify(a));
+}
+/* ---------- 蝴蝶效應：早前的一個選擇，幾年後帶來突發事件 ---------- */
+function A(o) { return function (c) { add(c, o); }; }
+var SURP = {
+  swim: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'wave', title: '有人遇溺！', timer: 12, timeout: 1,
+    text: '你和朋友在西貢的沙灘玩水。忽然，不遠處一個小朋友在水裡掙扎，他媽媽在岸邊大叫。救生員在沙灘的另一頭，還未看到。',
+    say: [['小朋友的媽媽', '救命呀！我個仔唔識游水！']],
+    choices: [{ t: '跳落水，游過去救他', fx: A({ rel: 5, abi: 2 }), r: '你游到他身後，托住他的下巴，一下一下踢水游回岸邊。他媽媽抱著他哭，一直說多謝。小時候每個星期六的游泳課，原來是為了今天。' },
+      { t: '大聲叫救生員，指著他的位置', fx: A({ rel: 2 }), r: '你一邊大叫一邊揮手，救生員衝過來，把小朋友拉上了岸。你的心跳了很久都停不下來。' }] }; } },
+  piano: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'notes', title: '琴師塞車', timer: 14, timeout: 1,
+    text: '中學同學的婚禮，新娘已經在門外準備進場。統籌姐姐拿著電話走過來，臉色發白：琴師在隧道塞車，最快半個鐘才到。她望著台上那部鋼琴，又望著你。',
+    say: [['統籌姐姐', '你識彈琴㗎？可唔可以頂一頂？']],
+    choices: [{ t: '坐上琴櫈', fx: A({ rel: 5, abi: 2 }), r: '你的手有點震，但彈到第二句便穩了。新娘一步一步行進來，全場都靜了。之後新郎走過來，用力握著你的手。' },
+      { t: '搖頭，用手機播音樂', fx: A({ rel: 1 }), r: '統籌姐姐用手機接上喇叭，婚禮照樣開始。你坐在台下，手指在膝上跟著旋律輕輕按著。' }] }; } },
+  mathiv: { w: 'ca', f: function (c) { return { kind: 'good', anim: 'spark', title: '面試的最後一題',
+    text: '在多倫多的第三次面試，經理忽然在白板上寫了一條邏輯題，然後坐下來：「You have five minutes.」其他應徵者都皺起眉頭。你看了一眼——這種題目，你小時候在奧數班做過一百條。',
+    choices: [{ t: '一步一步在白板寫出答案', fx: A({ abi: 3, res: 5 }), r: '你用了三分鐘。經理看完，放下筆：「When can you start?」' },
+      { t: '先講思路，再寫答案', fx: A({ abi: 3, rel: 2, res: 4 }), r: '你一邊講一邊寫，經理不停點頭。第二天，人事部打電話來，說想請你。' }] }; } },
+  parkfriend: { w: 'hk', f: function (c) { return { kind: 'good', anim: 'phone', title: '公園的舊朋友',
+    text: '一個陌生帳號傳來訊息：「你係咪小時候成日喺公園玩鞦韆嗰個？」原來是小學時每天放學一起在公園玩的阿星。他現在開了一間小小的設計公司，最近忙到喘不過氣。',
+    say: [['阿星', '我記得你細個好叻諗遊戲規則。有冇興趣嚟幫下手？']],
+    choices: [{ t: '答應幫手', fx: A({ res: 4, rel: 3 }), r: '你們每個星期六在他的工作室一起趕工，一邊做一邊講起公園那棵大榕樹。' },
+      { t: '約他出來食飯，敘舊就好', fx: A({ rel: 3 }), r: '你們在茶餐廳坐了三個鐘，講了很多小時候的事。' }] }; } },
+  hamster: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'paws', title: '倉鼠不見了！', timer: 12, timeout: 1,
+    text: '半夜，你起身去廁所，發現倉鼠籠的門開著，裡面空空的。全屋都很靜，只聽到冷氣機的聲音。',
+    choices: [{ t: '拿電筒四處找', fx: A({ hea: -1, rel: 2 }), r: '你在梳化底找到牠，牠正抱著一粒花生。你把牠捧回籠裡，坐在地上笑了很久。' },
+      { t: '放一粒瓜子在地上，等牠自己出來', fx: A({ abi: 2 }), r: '第二天早上，牠在瓜子旁邊睡著了。媽媽說你真聰明。' }] }; } },
+  goldfish: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'wave', title: '金魚跳出魚缸！', timer: 10, timeout: 1,
+    text: '你放學回家，看見金魚在魚缸旁邊的枱面上彈來彈去。',
+    choices: [{ t: '用手捧起牠，放回水裡', fx: A({ abi: 1, rel: 1 }), r: '牠在水裡呆了一會，然後又游起來。你在魚缸上加了一個蓋。' },
+      { t: '大叫媽媽', fx: A({ rel: 2 }), r: '媽媽衝過來，用一隻碗把牠舀回魚缸。之後她教你怎樣換水。' }] }; } },
+  relay: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'track', title: '最後一棒', timer: 10, timeout: 1,
+    text: '陸運會的四乘一百米接力，跑最後一棒的同學在熱身時扭傷了腳。下一組就到你們班，老師在跑道邊望著你。',
+    say: [['老師', '你上年都有參加，頂唔頂到？']],
+    choices: [{ t: '接過接力棒', fx: A({ abi: 2, hea: 2, rel: 3 }), r: '你一直衝，聽不到任何聲音。衝過終點時，全班在看台上一起跳了起來。' },
+      { t: '搖頭，怕拖累大家', fx: A({}), r: '後備的同學上場了。你在終點旁邊用盡力氣為他打氣。' }] }; } },
+  eyes: { w: 'hk', f: function (c) { return { kind: 'bad', anim: 'fog', title: '黑板變矇了',
+    text: '上課時，你發現黑板上的字矇矇的，要瞇起眼才看得到。每晚打機到深夜，眼睛終於抗議了。',
+    choices: [{ t: '去配眼鏡，晚上早點熄機', fx: A({ hea: 2, res: -2 }), r: '戴上眼鏡的第一天，你才發現街上的招牌原來這麼清楚。' },
+      { t: '坐前一點，繼續打機', fx: A({ hea: -3, abi: 1 }), r: '你搬到第一行坐，但眼睛越來越累。' }] }; } },
+  speech: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'spark', title: '司儀不見了', timer: 12, timeout: 1,
+    text: '公司的周年晚會還有五分鐘開始，司儀突然打電話來說食物中毒，來不了。老闆四處張望，然後走到你面前。',
+    say: [['老闆', '你以前係辯論隊㗎嘛？上去頂一頂啦！']],
+    choices: [{ t: '拿起咪，走上台', fx: A({ abi: 3, rel: 4, res: 2 }), r: '你深呼吸，講了第一句笑話，台下笑了。之後的兩個鐘，你越講越順。第二個星期，老闆讓你負責一個新項目。' },
+      { t: '推辭，叫同事上', fx: A({}), r: '同事硬著頭皮上台，講得有點亂。你在台下想：如果是我，會怎樣講？' }] }; } },
+  letter: { w: 'hk', f: function (c) { return { kind: 'good', anim: 'letter', title: '一封手寫信', btn: '收好這封信',
+    text: '臨走前幾天，你收到一封信。寄信人是你中學做義工時，每個月探訪的陳婆婆的孫女。她寫道：婆婆前年走了，走之前叫她一定要把這封信交給你。信封裡是婆婆歪歪斜斜的字：「多謝你每個月嚟陪我傾偈。你係好孩子，去到邊度都會有人疼你。」',
+    fx: A({ rel: 3 }) }; } },
+  quake: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'quake', title: '地震！', timer: 12, timeout: 1,
+    text: '畢業旅行的第三晚，你在大阪的酒店。床突然左右搖晃，窗框格格作響，手機同時發出刺耳的地震警報。',
+    choices: [{ t: '跟著酒店職員去避難所', fx: A({ abi: 2, hea: 1 }), r: '你和一大群旅客在小學的禮堂坐到天光。一位日本婆婆分了一個飯糰給你。' },
+      { t: '留在房間，打電話報平安', fx: A({ rel: 3 }), r: '搖了二十秒便停了。你打電話給媽媽，她在電話那邊哭了出來。' }] }; } },
+  typhoon: { w: 'hk', f: function (c) { return { kind: 'bad', anim: 'storm', title: '颱風來了',
+    text: '畢業旅行的最後一天，颱風直撲台灣，所有航班取消。機場擠滿了人，客服櫃位的隊伍排到門口。',
+    choices: [{ t: '回去民宿多住兩晚', fx: A({ res: -3, hea: 2, rel: 2 }), r: '民宿老闆娘煮了一大鍋麵給滯留的旅客，你們圍在一起聽著外面的風聲。' },
+      { t: '在機場排隊搶最早的機位', fx: A({ res: -1, hea: -2 }), r: '你在機場的椅子上睡了一晚，第二天下午終於上了機。' }] }; } },
+  hospital: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'phone', title: '急症室的電話', timer: 12, timeout: 1,
+    text: '上班時，你的電話響起，是醫院打來的：你媽媽在街市暈倒了，現在在急症室。幸好，你這兩年一直有把人工儲起來。',
+    choices: [{ t: '立即請假，坐的士趕去', fx: A({ rel: 4, res: -4 }), r: '你一直陪在床邊。醫生說是血壓低，休息幾天便沒事。媽媽握著你的手說：「有你喺度，我唔驚。」' },
+      { t: '先做完手上的工作，下班再去', fx: A({ rel: -2, res: 1 }), r: '你趕到醫院時，媽媽已經睡著了。你在床邊坐了很久。' }] }; } },
+  phonesea: { w: 'hk', f: function (c) { return { kind: 'bad', anim: 'wave', title: '「撲通」一聲',
+    text: '你在尖沙咀碼頭影維港的夜景，手一滑，剛買的新手機掉進了海裡。旁邊的遊客「哎呀」了一聲。',
+    choices: [{ t: '算了，再買一部', fx: A({ res: -4 }), r: '你在店裡付錢的時候，決定以後先買保護套。' },
+      { t: '找回舊手機頂住先', fx: A({ res: -1, abi: 1 }), r: '舊手機很慢，但你發現自己少了很多時間在看手機。' }] }; } },
+  neighbours: { w: 'hk', f: function (c) { return { kind: 'good', anim: 'letter', title: '門鈴響了', btn: '收下這份心意',
+    text: '臨走前一晚，門鈴響了。門外站著那些年一起經歷過大小風浪的街坊，手上拿著一盒老婆餅和一張寫滿名字的心意卡。樓下的陳生塞給你一張紙：「我個仔喺多倫多，你一落機就打俾佢，有咩事佢會幫你。」',
+    say: [['街坊', '去到加拿大都要記得返嚟探我哋呀！']],
+    fx: function (c) { add(c, { rel: 4 }); c.f.tContact = true; } }; } },
+  pickup: { w: 'ca', f: function (c) { return { kind: 'good', anim: 'spark', title: '接機大堂', btn: '抱住佢',
+    text: '你推著兩大箱行李走出多倫多機場的接機大堂，人群中有人舉起一張紙，上面寫著「歡迎來到多倫多 ' + c.cn + '」。是那年你去機場送機的朋友。',
+    say: [['朋友', '當年你送我，今日到我接你。行，車喺出面。']],
+    fx: A({ rel: 4, hea: 2 }) }; } },
+  flight: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'plane', title: '機上有人暈倒', timer: 12, timeout: 1, place: '太平洋上空',
+    text: '飛機在太平洋上空，大部分人都睡了。機艙廣播突然響起：「如機上有醫護人員，請按服務鐘。」前面幾排，一位伯伯倒在走廊上。',
+    choices: [{ t: '按下服務鐘，走過去', fx: A({ abi: 3, rel: 4 }), r: '你跪在走廊幫伯伯量脈搏，讓他躺平，叫空中服務員拿氧氣。他慢慢醒過來。降落前，機長在廣播多謝「一位乘客的幫忙」，伯伯的太太一直握著你的手。' },
+      { t: '讓其他人處理', fx: A({}), r: '一位醫生走了過去。你看著自己的雙手，想起實習時在病房的日子。' }] }; } },
+  tutee: { w: 'hk', f: function (c) { return { kind: 'good', anim: 'phone', title: '學生的喜訊', btn: '回覆一個大拇指',
+    text: '你以前補習的學生傳來一張相：大學取錄通知書。下面還有一句：「老師，多謝你當年陪我捱過數學。我媽媽話一定要請你食飯！」',
+    fx: A({ rel: 3 }) }; } },
+  queuefriend: { w: 'ca', f: function (c) { return { kind: 'good', anim: 'spark', title: '「喂！係咪你呀？」',
+    text: '你在士嘉堡的超級市場排隊付錢，身後有人拍你的肩膀。是當年和你一起在紅館通宵排隊買飛的那個人——他也移民了，原來就住在隔兩條街。',
+    say: [['那個人', '嗰晚我哋一齊食咗三碗杯麵，記唔記得？']],
+    choices: [{ t: '留電話，約他週末打邊爐', fx: A({ rel: 4 }), r: '那個週末，你們一邊打邊爐一邊唱那晚的歌。' },
+      { t: '寒暄幾句便走', fx: A({ rel: 1 }), r: '你走出超市，心裡想：世界真細。' }] }; } },
+  heart: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'pulse', title: '心口一陣痛', timer: 12, timeout: 1,
+    text: '晚上十點，辦公室只剩下你一個。你突然心跳得很快，眼前一黑，要扶著枱邊才站得穩。',
+    choices: [{ t: '立即去急症室', fx: A({ hea: 2, res: -2 }), r: '醫生說是太累，要好好休息。你第一次準時放工，發現原來六點的天還是光的。' },
+      { t: '飲杯水，繼續做', fx: A({ hea: -5 }), r: '你撐到凌晨才回家，躺在床上，心還在跳。' }] }; } },
+  rates: { w: 'hk', f: function (c) { return { kind: 'bad', anim: 'chart', title: '加息了',
+    text: '新聞說銀行宣布加息。你打開供樓的計算機，每個月要多供兩千多元。',
+    choices: [{ t: '減少開支，慳住供', fx: A({ res: -3, hea: -1 }), r: '你不再出去吃午飯，每天帶飯盒返工。' },
+      { t: '找一份兼職', fx: A({ res: 1, hea: -3 }), r: '週末你去補習社教書，人累了，但供款還應付得到。' }] }; } },
+  shop: { w: 'hk', f: function (c) { var good = c.st.abi + c.st.rel > 110 || chance(0.5);
+    return good ? { kind: 'good', anim: 'phone', title: '一張大訂單',
+      text: '凌晨一點，網店的手機「叮」了一聲：一間公司一次過訂了三百件貨，說要送給員工做聖誕禮物。',
+      choices: [{ t: '接單，和朋友通宵趕貨', fx: A({ res: 6, hea: -3 }), r: '你們連續三晚在倉庫包貨。交貨那天，你們累到在車上睡著了。' },
+        { t: '只接一半，保住品質', fx: A({ res: 3, rel: 2 }), r: '客人很欣賞你們的坦白，明年再來訂。' }] }
+    : { kind: 'bad', anim: 'storm', title: '貨倉水浸',
+      text: '一場大雨，貨倉的水浸到膝頭。你們半夜趕到，看著一箱箱貨浸在水裡。',
+      choices: [{ t: '把能救的搬上高處', fx: A({ res: -4, hea: -2 }), r: '你們救回一半的貨，渾身濕透地坐在門口吃杯麵。' },
+        { t: '算了，等保險公司來看', fx: A({ res: -6 }), r: '保險只賠了一小部分。你和朋友決定搬去一個高一點的貨倉。' }] }; } },
+  fog: { w: 'hk', f: function (c) { return { kind: 'urgent', anim: 'fog', title: '大霧', timer: 12, timeout: 0,
+    text: '行到一半，霧忽然從山谷湧上來，五米外甚麼都看不見。手機只剩一格訊號，路標上的字也被霧遮住了。',
+    choices: [{ t: '停下來，沿原路慢慢折返', fx: A({ abi: 2, hea: 1 }), r: '你一步一步踏著來時的石級，回到起點時，霧剛好散了。' },
+      { t: '憑感覺繼續向前走', fx: A({ hea: -3 }), r: '你走錯了一條小路，繞了一個多鐘才找回大路，雙腳都起了水泡。' }] }; } },
+  credit: { w: 'ca', f: function (c) { return { kind: 'bad', anim: 'stamp', title: '申請被拒',
+    text: '你看中了一個近地鐵站的單位，交了租屋申請。第二天收到電郵：「Unfortunately, due to the lack of credit history...」原來只用扣賬卡，在加拿大等於沒有信用紀錄。',
+    choices: [{ t: '提出預繳半年租金', fx: A({ res: -5 }), r: '業主考慮了一晚，終於答應了。你在銀行開了一張信用卡，開始建立信用紀錄。' },
+      { t: '繼續住現在的地方', fx: A({ hea: -2 }), r: '你每天多花四十分鐘通勤，但也開始申請信用卡了。' }] }; } },
+  raccoon: { w: 'ca', f: function (c) { return { kind: 'urgent', anim: 'eyes', title: '凌晨三點的聲音', timer: 10, timeout: 1,
+    text: '後院傳來「乒乓」一聲。你拿起電筒，看見那隻浣熊——牠好像記得你，還帶了三隻小浣熊，正在合力打開你的綠色廚餘桶。',
+    choices: [{ t: '大力拍手趕走牠們', fx: A({ hea: -1 }), r: '牠們慢慢地爬上圍欄，回頭望了你一眼，好像在說：「聽晚見。」' },
+      { t: '拿手機拍片', fx: A({ rel: 3 }), r: '你把片傳到香港朋友的群組，一晚被轉發了五十次。大家都說：「加拿大真係好得意。」' }] }; } },
+  icestorm: { w: 'ca', f: function (c) { var help = c.log.some(function (e) { return e.t === '一星期三場大雪' && e.o[e.p] && e.o[e.p][0].indexOf('鄰居') >= 0; });
+    return help ? { kind: 'good', anim: 'dark', title: '冰暴停電', btn: '帶著被子過去',
+      text: '一場冰雨壓斷了電線，整區停電，屋內一個鐘便冷了五度。門鈴響起，是去年和你一起剷雪的鄰居 Mike，手上拿著電筒。',
+      say: [['Mike', 'We have a wood stove. Come over, there\'s hot soup!']], fx: A({ rel: 4, hea: 2 }) }
+    : { kind: 'bad', anim: 'dark', title: '冰暴停電', timer: 12, timeout: 1,
+      text: '一場冰雨壓斷了電線，整區停電，屋內一個鐘便冷了五度。你不認識左鄰右里，窗外一片漆黑。',
+      choices: [{ t: '開車去社區的取暖中心', fx: A({ hea: 1, rel: 2 }), r: '取暖中心有熱茶和摺床。你在那裡認識了住在同一條街的幾家人。' },
+        { t: '裹著所有被子在家捱', fx: A({ hea: -4 }), r: '你冷得睡不著，到第二天中午才恢復電力。' }] }; } },
+  dog: { w: 'ca', f: function (c) { return { kind: 'urgent', anim: 'paws', title: '狗狗衝了出去！', timer: 12, timeout: 1,
+    text: '你開門拿包裹的一刻，狗狗從你腳邊衝了出去，轉眼消失在雪地裡。',
+    choices: [{ t: '立即追出去', fx: A({ hea: -1, rel: 2 }), r: '你沿著雪上的腳印跑了兩條街，牠在公園的長櫈下發抖等你。你把牠抱回家，用毛巾包著牠。' },
+      { t: '在社區群組發帖求助', fx: A({ rel: 4 }), r: '半個鐘後，一位鄰居抱著牠來敲門。你們從此每天一起遛狗。' }] }; } },
+  leafs: { w: 'ca', f: function (c) { return { kind: 'good', anim: 'spark', title: '多出來的一張門票',
+    text: '同事 Dave 拍拍你的肩膀，手上揚著兩張季後賽門票：「My brother can\'t make it. You in?」',
+    choices: [{ t: '去！', fx: A({ rel: 3, hea: 1 }), r: '整個球場的人一起站起來大叫，你也跟著叫，雖然你不太懂越位是甚麼。' },
+      { t: '讓給更想去的同事', fx: A({ rel: 2 }), r: '那位同事第二天帶了一盒冬甩回來請大家吃。' }] }; } },
+  viral: { w: 'ca', f: function (c) { return { kind: 'good', anim: 'phone', title: '一夜爆紅',
+    text: '有人把你在市集檔口的港式蛋撻拍成短片放上網，一晚有二十萬人看過。第二天早上，你的手機響個不停，全是問訂單的訊息。',
+    choices: [{ t: '接下訂單，找朋友幫手', fx: A({ res: 6, hea: -2 }), r: '那個月你的廚房每晚都亮著燈，教會的朋友輪流來幫你搓酥皮。' },
+      { t: '只做原本的份量', fx: A({ res: 2, hea: 1 }), r: '每個週末，你的檔口前都排著長龍，蛋撻一小時就賣完。' }] }; } }
+};
+/* 觸發：[題目, 選項包含的字, 突發事件, 機會, 幾多個月後（或特別時刻）] */
+var SURP_TRIG = [
+  ['興趣班', '學游泳', 'swim', .65, [80, 140]], ['興趣班', '學鋼琴', 'piano', .65, [130, 200]], ['興趣班', '學奧數', 'mathiv', .7, 'ca'],
+  ['興趣班', '不報了', 'parkfriend', .6, [140, 200]], ['養寵物', '倉鼠', 'hamster', .7, [5, 16]], ['養寵物', '金魚', 'goldfish', .7, [5, 16]],
+  ['陸運會', '舉手參加', 'relay', .75, [11, 13]], ['第一次上網傾偈', '打機', 'eyes', .6, [12, 36]], ['課外活動', '辯論', 'speech', .65, [110, 160]],
+  ['課外活動', '義工', 'letter', .75, 'farewell'], ['畢業旅行', '日本', 'quake', .6, [0, 1]], ['畢業旅行', '台灣', 'typhoon', .6, [0, 1]],
+  ['第一份工作', '儲起', 'hospital', .6, [16, 40]], ['第一份工作', '買新手機', 'phonesea', .6, [2, 10]],
+  ['山竹', '清理塌樹', 'neighbours', .8, 'farewell'], ['口罩和廁紙', '分給長輩', 'neighbours', .8, 'farewell'], ['第五波', '幫確診', 'neighbours', .8, 'farewell'],
+  ['朋友比你早走', '送機', 'pickup', .85, 'arrive'], ['選科', '醫護', 'flight', .8, 'flight'], ['兼職補習', '接下來', 'tutee', .7, [60, 100]],
+  ['紅館', '通宵排隊', 'queuefriend', .7, 'ca'], ['七點的辦公室', '陪著加班', 'heart', .55, [6, 20]], ['買樓上車', '用盡積蓄', 'rates', .7, [12, 30]],
+  ['事業的十字路口', '網店', 'shop', .75, [4, 14]], ['行山', '行', 'fog', .45, [0, 0]], ['信用紀錄', '扣賬卡', 'credit', .75, [5, 12]],
+  ['浣熊', '對望', 'raccoon', .75, [2, 8]], ['一星期三場大雪', '*', 'icestorm', .45, [10, 13]], ['養一隻狗', '領養', 'dog', .75, [3, 12]],
+  ['楓葉隊', '同事', 'leafs', .6, [1, 3]], ['香港人市集', '擺一檔', 'viral', .75, [2, 6]]
+];
+var SURP_MAX = 6, SURP_GAP = 6, SURP_CAP = [1, 1, 2, 3];
+function surpStage(c, k) { var age = Math.floor((k - 1) / 12) - c.b; return k >= c.K0 ? 3 : age < 13 ? 0 : age < 19 ? 1 : 2; }
+function surpSchedule(g, sc, ch) {
+  var c = g.c, END = 2026 * 12 + 11;
+  c.surp = c.surp || { used: {}, ks: [] };
+  if (c.surp.ks.length >= SURP_MAX) return false;
+  for (var i = 0; i < SURP_TRIG.length; i++) {
+    var T = SURP_TRIG[i], d = SURP[T[2]];
+    if (T[0] !== sc.title || (T[1] !== '*' && ch.t.indexOf(T[1]) < 0) || c.surp.used[T[2]] || !chance(T[3])) continue;
+    var when = T[4], k, o = 6.5;
+    if (when === 'farewell') { k = c.K0 - 0.5; o = 5.7; }
+    else if (when === 'flight') { k = c.K0 - 0.5; o = 6.8; }
+    else if (when === 'arrive') { k = c.K0; o = 0.4; }
+    else if (when === 'ca') k = Math.max(sc.k, c.K0) + rnd(3, 14);
+    else { var dm = rnd(when[0], when[1]); k = sc.k + dm; if (dm === 0) o = 99; }
+    if (d.w === 'hk' && when instanceof Array && k >= c.K0 - 1) k = c.K0 - 2;
+    if (d.w === 'ca' && k < c.K0) continue;
+    if (k < sc.k || k > END - 1) continue;
+    var st = surpStage(c, k), n = c.surp.ks.filter(function (x) { return surpStage(c, x) === st; }).length;
+    if (n >= SURP_CAP[st]) continue;
+    if (c.surp.ks.some(function (x) { return Math.abs(x - k) < SURP_GAP; })) continue;
+    c.surp.used[T[2]] = 1; c.surp.ks.push(k);
+    insertStep({ k: k, o: o, f: surpStep(T[2], { age: sc.age, t: sc.title, c: ch.t }) });
+    return true;
+  }
+  return false;
+}
+function surpStep(id, cause) {
+  return function (c) {
+    var s = SURP[id].f(c, cause); if (!s) return null;
+    s.surprise = { kind: s.kind, anim: s.anim, cause: cause };
+    if (s.place) s.placeX = s.place;
+    c.surp.seen = (c.surp.seen || 0) + 1;
+    return s;
+  };
+}
+
 /* ---------- 遊戲流程 ---------- */
-function Game() { this.c = newLife(); __steps = buildSteps(this.c).sort(function (a, b) { return a.k - b.k || a.o - b.o; }); this.steps = __steps; __idx = -1; this.cur = null; }
+function Game() { this.c = newLife(); __steps = buildSteps(this.c).concat(pauseSteps(this.c), miniSteps(this.c)).sort(function (a, b) { return a.k - b.k || a.o - b.o; }); this.steps = __steps; __idx = -1; this.cur = null; }
 Game.prototype.time = function (k) {
   var m0 = Math.round(k); var y = Math.floor((m0 - 1) / 12); var m = m0 - y * 12;
   return { y: y, m: m, age: y - this.c.b };
@@ -856,7 +1353,7 @@ Game.prototype.next = function () {
       if (!sc.phase) sc.phase = sc.inCA ? 'ca' : 'hk';
       sc.warm = sc.inCA ? Math.max(0, Math.min(1, (kk - c.K0) / 36)) : 0;
       if (sc.future) sc.warm = 1;
-      sc.place = sc.future ? '加拿大' : sc.inCA ? c.city : sc.phase === 'air' ? '香港國際機場' : c.dist;
+      sc.place = sc.placeX ? sc.placeX : sc.future ? '加拿大' : sc.inCA ? c.city : sc.phase === 'air' ? '香港國際機場' : c.dist;
       var before = JSON.parse(JSON.stringify(c.st));
       if (sc.fx) sc.fx(c);
       if (sc.f) sc.f(c);
@@ -887,6 +1384,8 @@ Game.prototype.choose = function (i) {
   this.c.log.push({ t: sc.title, y: sc.y, m: sc.m, age: sc.age, ph: sc.phase, warm: sc.warm || 0, turn: !!sc.turn,
     o: sc.choices.map(function (x) { return [x.t, x.lock || '']; }), p: i });
   if (sc.turn) this.c.turns.push({ t: sc.title, c: ch.t });
+  if (sc.surprise) this.c.log[this.c.log.length - 1].sp = 1;
+  else sc.omen = surpSchedule(this, sc, ch);
   sc.result = typeof ch.r === 'function' ? ch.r(this.c) : (ch.r || '');
   if (typeof REACT !== 'undefined' && REACT[sc.title] && chance(0.55)) { var tw = pickTwist(this.c, sc.title, ch.t); if (tw) { if (tw.fx) tw.fx(this.c); sc.twist = tw.t; } }
   sc.delta = diff(before, this.c.st);
@@ -959,8 +1458,8 @@ function addLife(c, at, atK, firstJobY) {
     var disney = b + 9 >= 2006;
     return { title: '暑假去邊', text: '暑假到了，爸爸媽媽說要帶你出去玩一天。',
       choices: [
-        disney ? { t: '去迪士尼樂園', lock: c.st.res < 60 ? '門票太貴' : '', fx: function (c) { c.p.trip = 'park'; add(c, { rel: 3, res: -3 }); }, r: '你看了一整晚的煙花，在車上睡著了。' }
-               : { t: '去海洋公園', lock: c.st.res < 40 ? '門票太貴' : '', fx: function (c) { c.p.trip = 'park'; add(c, { rel: 3, res: -2 }); }, r: '你坐了纜車，一路緊緊抓著媽媽的手。' },
+        disney ? { t: '去迪士尼樂園', stretch: 48, fx: function (c) { c.p.trip = 'park'; add(c, { rel: 3, res: -3 }); }, r: '你看了一整晚的煙花，在車上睡著了。' }
+               : { t: '去海洋公園', stretch: 32, fx: function (c) { c.p.trip = 'park'; add(c, { rel: 3, res: -2 }); }, r: '你坐了纜車，一路緊緊抓著媽媽的手。' },
         { t: '去郊野公園燒烤', fx: function (c) { c.p.trip = 'bbq'; add(c, { rel: 3, hea: 2 }); }, r: '你燒焦了三隻雞翼，但吃得很開心。' },
         { t: '留在家看電視', fx: function (c) { c.p.trip = 'tv'; add(c, { hea: -1 }); }, r: '爸爸媽媽太累了，最後大家都在家睡午覺。' }
       ] };
@@ -1038,7 +1537,7 @@ function addLife(c, at, atK, firstJobY) {
     if (c.age0 < 25 || !chance(0.8)) return null;
     return { title: '搬出去住', text: '你想有自己的空間，開始考慮搬出去住。',
       choices: [
-        { t: '租一個私樓單位', lock: c.st.res < 60 ? '租金太貴' : '', fx: function (c) { c.p.move = 'flat'; add(c, { res: -8, hea: 2 }); }, r: '單位只有兩百多呎，但你很喜歡。' },
+        { t: '租一個私樓單位', lock: c.st.res < 52 ? '租金太貴' : '', fx: function (c) { c.p.move = 'flat'; add(c, { res: -8, hea: 2 }); }, r: '單位只有兩百多呎，但你很喜歡。' },
         { t: '租一間劏房', fx: function (c) { c.p.move = 'sub'; add(c, { res: -4, hea: -3 }); }, r: '劏房沒有窗，夏天熱得睡不著。' },
         { t: '留在家住', fx: function (c) { c.p.move = 'home'; add(c, { res: 4, rel: 2 }); }, r: '你繼續住在家裡，每晚有媽媽煲的湯。' }
       ] };
@@ -1059,7 +1558,7 @@ function addLife(c, at, atK, firstJobY) {
   atK(K0 + 2, 3, function (c) {
     return { title: '考車牌', why: c.area === '萬錦' || c.area === '西南區' ? '你選了住在' + c.area : '', text: (c.area === '萬錦' || c.area === '西南區' ? '住在' + c.area + '，沒有車真的很難生活。' : '在這裡，沒有車好像很難生活。') + (c.city === '多倫多' ? '你的香港車牌不能直接換成安省車牌，要由 G1 筆試開始考起。' : ''),
       choices: [
-        { t: '考車牌，買一架二手車', lock: c.st.res < 35 ? '買不起車' : '', fx: function (c) { c.p.car = 'yes'; add(c, { res: -8, hea: 1 }); }, r: '你考了兩次才合格，買了一架十年車齡的日本車。' },
+        { t: '考車牌，買一架二手車', lock: c.st.res < 26 ? '買不起車' : '', fx: function (c) { c.p.car = 'yes'; add(c, { res: -5, hea: 1 }); }, r: '你考了兩次才合格，買了一架十年車齡的日本車。' },
         { t: '繼續坐巴士', fx: function (c) { c.p.car = 'no'; }, r: '你下載了巴士時間表，每天提早半小時出門。' }
       ] };
   });
@@ -1549,7 +2048,7 @@ function addDeep(c, at, atF, atK, END) {
         ] };
       return { title: '機會來了', why: why, text: teen ? '老師推薦你參加一個暑期海外交流計劃。' : '獵頭打電話給你，有一份人工更高的工作。',
         choices: [
-          { t: teen ? '參加交流計劃' : '接受新工作', lock: teen && s.res < 40 ? '旅費太貴' : '', fx: function (c) { add(c, teen ? { abi: 6, res: -4 } : { res: 10, abi: 2, hea: -2 }); }, r: teen ? '你第一次離開香港，在外國的宿舍住了一個月。' : '新公司的人工高了三成，工時也長了。' },
+          { t: teen ? '參加交流計劃' : '接受新工作', stretch: teen ? 40 : 0, fx: function (c) { add(c, teen ? { abi: 6, res: -4 } : { res: 10, abi: 2, hea: -2 }); }, r: teen ? '你第一次離開香港，在外國的宿舍住了一個月。' : '新公司的人工高了三成，工時也長了。' },
           { t: '留在原地', fx: function (c) { add(c, { rel: 2 }); }, r: '你覺得現在的生活剛剛好。' }
         ] };
     }
@@ -1906,8 +2405,8 @@ function addLocal(c, at, atF, atK, END) {
     if (c.city === '多倫多') ch = [
       { t: '士嘉堡：香港人多，租金較平，但搭車出市區要轉幾程', fx: function (c) { c.area = '士嘉堡'; }, r: '你在士嘉堡找到一個地方，附近有三間港式茶餐廳。' },
       { t: '萬錦：香港人最多，近太古廣場，但沒有車很難生活', fx: function (c) { c.area = '萬錦'; }, r: '你在萬錦找到一個地方，業主一開口就講廣東話。' },
-      { t: '北約克：近地鐵一號線，返工方便，但租金貴', lock: c.st.res < 45 ? '租金太貴' : '', fx: function (c) { c.area = '北約克'; add(c, { res: -2 }); }, r: '你在北約克找到一個地方，行五分鐘就到地鐵站。' },
-      { t: '市中心：近公司，但租金最貴，地方最細', lock: c.st.res < 60 ? '租金太貴' : '', fx: function (c) { c.area = '市中心'; add(c, { res: -4, abi: 1 }); }, r: '你在市中心找到一個很細的單位，窗外是另一幢大廈。' }
+      { t: '北約克：近地鐵一號線，返工方便，但租金貴', lock: c.st.res < 36 ? '租金太貴' : '', fx: function (c) { c.area = '北約克'; add(c, { res: -2 }); }, r: '你在北約克找到一個地方，行五分鐘就到地鐵站。' },
+      { t: '市中心：近公司，但租金最貴，地方最細', lock: c.st.res < 50 ? '租金太貴' : '', fx: function (c) { c.area = '市中心'; add(c, { res: -4, abi: 1 }); }, r: '你在市中心找到一個很細的單位，窗外是另一幢大廈。' }
     ];
     else if (c.city === '溫哥華') ch = [
       { t: '列治文：香港人最多，有時代坊和夜市', fx: function (c) { c.area = '列治文'; }, r: '你在列治文找到一個地方，樓下的超市有齊港式零食。' },
@@ -1978,7 +2477,7 @@ function addLocal(c, at, atF, atK, END) {
     if (!(TO(c) && c.area === '萬錦' && c.p.car === 'no')) return null;
     return { title: '萬錦的巴士站', why: '你選了住在萬錦，又沒有買車', text: '冬天的晚上，你在巴士站等了四十分鐘，巴士才慢慢駛來。',
       choices: [
-        { t: '終於決定買車', lock: c.st.res < 30 ? '買不起車' : '', fx: function (c) { c.p.car = 'yes'; add(c, { res: -8, hea: 2 }); }, r: '你買了一架二手車，第一次開上 404 公路時，雙手一直在震。' },
+        { t: '終於決定買車', lock: c.st.res < 24 ? '買不起車' : '', fx: function (c) { c.p.car = 'yes'; add(c, { res: -5, hea: 2 }); }, r: '你買了一架二手車，第一次開上 404 公路時，雙手一直在震。' },
         { t: '請住得近的同事順路載你', fx: function (c) { c.p.carpool = true; add(c, { rel: 2 }); }, r: '你每星期請同事飲一次咖啡，當作油錢。' },
         { t: '繼續等巴士', fx: function (c) { add(c, { hea: -3 }); }, r: '你買了一對很厚的手套，還下載了巴士的實時位置應用程式。' }
       ] };
@@ -2823,34 +3322,389 @@ var ART_BY_TITLE = {
   }
   var tilt = 0;
 
+  /* ---------- 突發事件：動畫插圖（線條，不畫人臉） ---------- */
+  var SA_ST = ' fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  function sArt(k) {
+    var g = '', i;
+    if (k === 'wave') {
+      g = '<rect width="300" height="190" fill="currentColor" opacity=".04"/>' +
+        '<g class="sa-bob"><circle cx="150" cy="95" r="26"' + SA_ST + '/><circle cx="150" cy="95" r="12"' + SA_ST + '/><path d="M131 76l8 8M169 76l-8 8M131 114l8-8M169 114l-8-8" stroke="#B23A2A" stroke-width="5" stroke-linecap="round"/></g>' +
+        '<g class="sa-splash" stroke="currentColor" fill="none" stroke-width="2"><circle cx="150" cy="118" r="30" opacity=".5"/></g>' +
+        '<path class="sa-wave1" d="M-20 120 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"' + SA_ST + '/>' +
+        '<path class="sa-wave2" d="M-20 145 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"' + SA_ST + ' opacity=".6"/>' +
+        '<path class="sa-wave1" d="M-20 168 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"' + SA_ST + ' opacity=".35"/>';
+    } else if (k === 'notes') {
+      for (i = 0; i < 10; i++) g += '<rect x="' + (55 + i * 19) + '" y="110" width="19" height="62"' + SA_ST + ' stroke-width="2"' + (i === 3 || i === 7 ? ' class="sa-key" style="animation-delay:' + (i * .17) + 's"' : '') + '/>';
+      [1, 2, 4, 5, 6, 8, 9].forEach(function (j) { g += '<rect x="' + (55 + j * 19 - 6) + '" y="110" width="12" height="36" fill="currentColor"/>'; });
+      [[90, 0], [150, .8], [210, 1.6], [120, 1.2], [185, .4]].forEach(function (n) {
+        g += '<g class="sa-note" style="animation-delay:' + n[1] + 's"><ellipse cx="' + n[0] + '" cy="88" rx="7" ry="5" fill="currentColor"/><path d="M' + (n[0] + 6) + ' 88V60l12 5" ' + SA_ST + ' stroke-width="2.5"/></g>'; });
+    } else if (k === 'spark') {
+      for (i = 0; i < 12; i++) { var a = i * Math.PI / 6; g += '<line class="sa-ray" x1="' + (150 + Math.cos(a) * 20) + '" y1="' + (95 + Math.sin(a) * 20) + '" x2="' + (150 + Math.cos(a) * 60) + '" y2="' + (95 + Math.sin(a) * 60) + '" stroke="' + (i % 2 ? '#C8902E' : '#B23A2A') + '" stroke-width="4" stroke-linecap="round"/>'; }
+      [[60, 40, 0], [240, 50, .5], [80, 150, .9], [230, 145, .3], [150, 30, 1.1], [30, 100, .7], [270, 100, .2]].forEach(function (s) {
+        g += '<path class="sa-tw" style="animation-delay:' + s[2] + 's" d="M' + s[0] + ' ' + (s[1] - 9) + 'L' + (s[0] + 3) + ' ' + (s[1] - 3) + 'L' + (s[0] + 9) + ' ' + s[1] + 'L' + (s[0] + 3) + ' ' + (s[1] + 3) + 'L' + s[0] + ' ' + (s[1] + 9) + 'L' + (s[0] - 3) + ' ' + (s[1] + 3) + 'L' + (s[0] - 9) + ' ' + s[1] + 'L' + (s[0] - 3) + ' ' + (s[1] - 3) + 'Z" fill="#C8902E"/>'; });
+      g += '<circle cx="150" cy="95" r="10" fill="#C8902E"/>';
+    } else if (k === 'phone') {
+      g = '<g class="sa-ring"><rect x="110" y="30" width="80" height="140" rx="12"' + SA_ST + '/><line x1="140" y1="42" x2="160" y2="42"' + SA_ST + '/><circle cx="150" cy="156" r="5"' + SA_ST + ' stroke-width="2"/></g>' +
+        '<path d="M92 60q-10 10 0 20M80 52q-18 18 0 36M208 60q10 10 0 20M220 52q18 18 0 36" ' + SA_ST + ' class="acc" stroke="#B23A2A"/>';
+      [[118, 58, .3], [124, 84, .9], [118, 110, 1.5]].forEach(function (b) { g += '<g class="sa-bub" style="animation-delay:' + b[2] + 's"><rect x="' + b[0] + '" y="' + b[1] + '" width="58" height="20" rx="8" fill="#B23A2A" opacity=".85"/><line x1="' + (b[0] + 8) + '" y1="' + (b[1] + 10) + '" x2="' + (b[0] + 44) + '" y2="' + (b[1] + 10) + '" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>'; });
+    } else if (k === 'paws') {
+      g = '<g class="sa-snow" fill="currentColor" opacity=".35">';
+      for (i = 0; i < 18; i++) g += '<circle cx="' + ((i * 47) % 300) + '" cy="' + ((i * 31) % 60) + '" r="' + (1.5 + i % 3) + '" style="animation-delay:-' + (i * .4) + 's"/>';
+      g += '</g>';
+      for (i = 0; i < 7; i++) { var x = 30 + i * 40, y = 150 - i * 12 + (i % 2) * 16; g += '<g class="sa-paw" style="animation-delay:' + (i * .3) + 's" fill="currentColor"><ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="6"/><circle cx="' + (x - 7) + '" cy="' + (y - 9) + '" r="2.6"/><circle cx="' + (x - 2) + '" cy="' + (y - 12) + '" r="2.6"/><circle cx="' + (x + 4) + '" cy="' + (y - 12) + '" r="2.6"/><circle cx="' + (x + 8) + '" cy="' + (y - 8) + '" r="2.6"/></g>'; }
+    } else if (k === 'track') {
+      g = '<path d="M0 60H300M0 100H300M0 140H300M0 180H300"' + SA_ST + ' stroke-width="2" opacity=".5"/>';
+      for (i = 0; i < 8; i++) g += '<line class="sa-speed" style="animation-delay:-' + (i * .07) + 's" x1="' + (40 + i * 30) + '" y1="' + (70 + (i * 37) % 100) + '" x2="' + (80 + i * 30) + '" y2="' + (70 + (i * 37) % 100) + '" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>';
+      g += '<rect x="128" y="104" width="54" height="14" rx="7" fill="#B23A2A" transform="rotate(-18 155 111)"/><path d="M270 40v130" stroke="#B23A2A" stroke-width="4" stroke-dasharray="8 6"/>';
+    } else if (k === 'quake') {
+      g = '<g class="sa-quake"><path d="M40 180V50H260V180" ' + SA_ST + '/><rect x="80" y="80" width="60" height="50"' + SA_ST + '/><path d="M110 80v50M80 105h60"' + SA_ST + ' stroke-width="2"/>' +
+        '<g class="sa-lamp"><line x1="150" y1="0" x2="150" y2="50" stroke="currentColor" stroke-width="2"/><path d="M135 50h30l-6 14h-18z" fill="#C8902E"/></g>' +
+        '<rect x="170" y="130" width="70" height="50"' + SA_ST + '/></g>' +
+        '<path class="sa-crack" d="M200 50l-14 30 18 12-22 26 14 14-10 22" stroke="#B23A2A" stroke-width="3" fill="none"/>';
+    } else if (k === 'storm') {
+      g = '<rect class="sa-flash" width="300" height="190" fill="#fff" opacity=".6"/><path d="M70 70q-30 0-30-24t34-22q10-24 40-18t32 22q30-4 34 20t-26 22z"' + SA_ST + ' fill="currentColor" fill-opacity=".08"/>' +
+        '<path class="sa-bolt" d="M140 72l-20 44h18l-14 44 36-58h-20l14-30z" fill="#C8902E"/><g class="sa-rain" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".55">';
+      for (i = 0; i < 22; i++) g += '<line x1="' + ((i * 37) % 300) + '" y1="' + ((i * 53) % 120) + '" x2="' + ((i * 37) % 300 - 6) + '" y2="' + ((i * 53) % 120 + 16) + '" style="animation-delay:-' + (i * .05) + 's"/>';
+      g += '</g>';
+    } else if (k === 'letter') {
+      g = '<g class="sa-letter"><rect x="100" y="70" width="100" height="80" rx="3" fill="#FBF5E6" stroke="currentColor" stroke-width="2"/><path d="M114 92h72M114 106h72M114 120h50"' + SA_ST + ' stroke-width="2" opacity=".6"/><path d="M160 136q6-8 10 0q4-8 10 0q-4 8-10 12q-6-4-10-12z" fill="#B23A2A"/></g>' +
+        '<rect x="85" y="92" width="130" height="80" rx="4" fill="#F2E6CC" stroke="currentColor" stroke-width="3"/><path d="M85 172l52-40h26l52 40"' + SA_ST + ' stroke-width="2"/>' +
+        '<path class="sa-flap" d="M85 92l65 46 65-46z" fill="#E8D6B0" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>';
+    } else if (k === 'plane') {
+      g = '<rect x="80" y="12" width="140" height="166" rx="60" fill="#9CC3E4" fill-opacity=".35"/><clipPath id="sawin"><rect x="80" y="12" width="140" height="166" rx="60"/></clipPath>' +
+        '<g clip-path="url(#sawin)"><path class="sa-cloud" d="M120 120q0-20 22-18q8-16 28-10q20-2 22 16q18 2 16 18h-88z" fill="#fff"/><path class="sa-cloud" style="animation-delay:-2.5s" d="M140 60q0-14 16-12q6-12 20-8q14 0 16 12q12 2 10 12h-62z" fill="#fff" opacity=".8"/></g>' +
+        '<rect x="80" y="12" width="140" height="166" rx="60"' + SA_ST + ' stroke-width="5"/><rect x="236" y="20" width="40" height="40" rx="8"' + SA_ST + '/><circle class="sa-call" cx="256" cy="40" r="10" fill="#C8902E"/>';
+    } else if (k === 'stamp') {
+      g = '<rect x="80" y="20" width="140" height="160" rx="4" fill="#FBF5E6" stroke="currentColor" stroke-width="2"/><path d="M98 46h104M98 64h104M98 82h80M98 100h104M98 118h60"' + SA_ST + ' stroke-width="2" opacity=".5"/>' +
+        '<g class="sa-stampin"><rect x="90" y="84" width="120" height="44" rx="6" fill="none" stroke="#B23A2A" stroke-width="5"/><text x="150" y="117" text-anchor="middle" font-size="30" fill="#B23A2A" font-weight="700" letter-spacing="8">拒絕</text></g>';
+    } else if (k === 'chart') {
+      g = '<path d="M40 30V170H270"' + SA_ST + '/><path d="M40 70H270M40 110H270" stroke="currentColor" stroke-width="1" opacity=".25"/>' +
+        '<path class="sa-line" d="M40 150L90 146L130 140L170 132L200 118L230 70L258 40" fill="none" stroke="#B23A2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 36l14 2-4 14" fill="none" stroke="#B23A2A" stroke-width="4" stroke-linecap="round" class="sa-candle" style="animation-delay:2s"/>';
+    } else if (k === 'eyes') {
+      g = '<rect width="300" height="190" fill="#1C1814"/><path d="M60 180V120h60v60" fill="none" stroke="#6B8F5A" stroke-width="3"/><path d="M56 120h68" stroke="#6B8F5A" stroke-width="5" stroke-linecap="round"/>';
+      [[170, 80, 0], [222, 104, .4], [250, 70, .9], [196, 132, 1.3]].forEach(function (e, j) { var r = j ? 4 : 6; g += '<g class="sa-blinkeye" style="animation-delay:' + e[2] + 's"><circle cx="' + e[0] + '" cy="' + e[1] + '" r="' + r + '" fill="#F3C77A"/><circle cx="' + (e[0] + r * 3) + '" cy="' + e[1] + '" r="' + r + '" fill="#F3C77A"/></g>'; });
+      g += '<path d="M0 190L60 150" stroke="#F3C77A" stroke-width="40" opacity=".12"/>';
+    } else if (k === 'dark') {
+      g = '<path d="M30 170V100l60-40 60 40v70z"' + SA_ST + '/><rect x="70" y="120" width="40" height="50"' + SA_ST + '/><path d="M180 30l40 0M200 30v60"' + SA_ST + ' stroke-width="2"/><line x1="160" y1="70" x2="290" y2="40" stroke="currentColor" stroke-width="2"/>' +
+        '<g fill="currentColor" opacity=".4">' + [0, 1, 2, 3, 4, 5, 6, 7].map(function (j) { return '<circle cx="' + (170 + j * 15) + '" cy="' + (66 - j * 3.5 + 6) + '" r="2"/>'; }).join('') + '</g>' +
+        '<rect class="sa-dark" width="300" height="190" fill="#14110E"/><g class="sa-candle"><rect x="141" y="110" width="18" height="50" rx="2" fill="#F2E6CC"/><path class="sa-flame" d="M150 86q10 14 0 24q-10-10 0-24z" fill="#F3C77A"/><circle cx="150" cy="104" r="34" fill="#F3C77A" opacity=".15"/></g>';
+    } else if (k === 'fog') {
+      g = '<path d="M0 170L70 90 120 130 190 60 300 170z"' + SA_ST + ' fill="currentColor" fill-opacity=".05"/><path d="M150 170v-30h30l8 8-8 8h-30"' + SA_ST + ' stroke-width="2"/>' +
+        '<rect class="sa-fog" x="-60" y="70" width="420" height="40" rx="20" fill="#fff" opacity=".7"/><rect class="sa-fog2" x="-60" y="110" width="420" height="50" rx="25" fill="#fff" opacity=".75"/><rect class="sa-fog" x="-60" y="40" width="420" height="30" rx="15" fill="#fff" opacity=".55"/>';
+    } else if (k === 'pulse') {
+      g = '<path class="sa-ecg" d="M0 110H90L100 90L110 110H130L140 40L152 160L164 110H190L200 96L210 110H300" fill="none" stroke="#B23A2A" stroke-width="3.5" stroke-linejoin="round"/>' +
+        '<path class="sa-heart" d="M150 60q-14-22-30-8t0 30l30 26 30-26q16-16 0-30t-30 8z" fill="#B23A2A" opacity=".18"/>';
+    }
+    return '<svg class="sa" viewBox="0 0 300 190" aria-hidden="true">' + g + '</svg>';
+  }
+  var BF = '<svg class="bf" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 12C13 4 3 3 4 11c1 6 7 7 12 6-6 2-9 9-4 11 4 1 5-5 5-9 0 4 1 10 5 9 5-2 2-9-4-11 5 1 11 0 12-6 1-8-9-7-13 1z" fill="currentColor"/><path d="M17 10v18" stroke="#FBF5E6" stroke-width="1.2"/></svg>';
+  var SURP_LABEL = { urgent: '突發！', bad: '突發事件', good: '意外驚喜' };
+
+  /* ---------- 選擇的回饋：數值飛入、大起大落、轉捩點印章 ---------- */
+  function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function reduced() { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  function surpIntro(sc) {
+    var k = sc.surprise.kind, d = document.createElement('div');
+    d.className = 'sflash ' + k; d.innerHTML = '<b>' + SURP_LABEL[k] + '</b>';
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 1600);
+    buzz(k === 'good' ? [60, 60, 60] : [180, 80, 180]);
+    if (k !== 'good' && !reduced()) { app.classList.remove('shake-big'); void app.offsetWidth; app.classList.add('shake-big'); }
+  }
+  function feedback(prev, btnRect, sc) {
+    var c = G.c, delta = sc.delta || {}, sum = 0;
+    ['res', 'abi', 'rel', 'hea'].forEach(function (k, idx) {
+      var row = app.querySelectorAll('.stat')[idx]; if (!row) return;
+      var bar = row.querySelector('.bar i'), num = row.querySelector('.row span:last-child');
+      var d = delta[k] || 0; sum += d; if (!d) return;
+      row.classList.add(d > 0 ? 'up' : 'down');
+      bar.style.transition = 'none'; bar.style.width = prev[k] + '%'; void bar.offsetWidth;
+      bar.style.transition = 'width .9s cubic-bezier(.3,1.2,.5,1) .35s'; bar.style.width = c.st[k] + '%';
+      if (num && num.firstChild) { var t0 = performance.now(); (function tick(now) { var u = Math.min(1, (now - t0 - 350) / 900); if (u < 0) u = 0; num.firstChild.nodeValue = Math.round(prev[k] + (c.st[k] - prev[k]) * u); if (u < 1) requestAnimationFrame(tick); })(t0); }
+      setTimeout(function () { row.classList.remove('up', 'down'); }, 1800);
+      if (btnRect && !reduced()) { var br = bar.parentNode.getBoundingClientRect();
+        for (var j = 0; j < Math.min(6, Math.abs(d) + 1); j++) (function (j) {
+          var dot = document.createElement('div'); dot.className = 'fly'; dot.style.background = d > 0 ? '#D9A23A' : '#7A1F14';
+          var sx = btnRect.left + btnRect.width * (.3 + Math.random() * .4), sy = btnRect.top + btnRect.height / 2;
+          dot.style.left = sx + 'px'; dot.style.top = sy + 'px'; document.body.appendChild(dot);
+          var ex = br.left + br.width * Math.max(prev[k], c.st[k]) / 100, ey = br.top;
+          var an = dot.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + ((ex - sx) * .5 + (Math.random() - .5) * 80) + 'px,' + ((ey - sy) * .5 - 40) + 'px) scale(1.3)', opacity: 1 }, { transform: 'translate(' + (ex - sx) + 'px,' + (ey - sy) + 'px) scale(.5)', opacity: .9 }],
+            { duration: 700 + j * 60, delay: j * 50, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+          an.onfinish = function () { dot.remove(); };
+        })(j); }
+    });
+    var res = app.querySelector('.result');
+    if (sum >= 8 && res && !reduced()) {
+      var r = res.getBoundingClientRect();
+      for (var s = 0; s < 14; s++) (function (s) {
+        var p = document.createElement('div'); p.className = 'spk';
+        p.innerHTML = '<svg viewBox="0 0 10 10" width="10" height="10"><path d="M5 0L6 4L10 5L6 6L5 10L4 6L0 5L4 4Z" fill="#D9A23A"/></svg>';
+        var x = r.left + r.width / 2, y = r.top + 20; p.style.left = x + 'px'; p.style.top = y + 'px'; document.body.appendChild(p);
+        var a = s / 14 * Math.PI * 2, dist = 60 + Math.random() * 70;
+        p.animate([{ transform: 'translate(0,0) scale(.4)', opacity: 1 }, { transform: 'translate(' + Math.cos(a) * dist + 'px,' + Math.sin(a) * dist * .6 + 'px) scale(1.6) rotate(90deg)', opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }).onfinish = function () { p.remove(); };
+      })(s);
+      buzz(30);
+    } else if (sum <= -6 && !reduced()) {
+      var v = document.createElement('div'); v.className = 'vign'; document.body.appendChild(v); setTimeout(function () { v.remove(); }, 950);
+      app.classList.remove('shake'); void app.offsetWidth; app.classList.add('shake'); buzz([60, 40, 60]);
+    }
+    if (sc.turn && res) buzz(40);
+  }
+
+  /* ---------- 倒數計時的決定 ---------- */
+  var TIMER = null;
+  function clearTimer() { if (TIMER) { clearTimeout(TIMER.to); clearInterval(TIMER.iv); TIMER = null; } }
+  function startTimer(sc) {
+    clearTimer();
+    var el = app.querySelector('.timer'); if (!el) return;
+    var total = sc.timer, left = total, bar = el.querySelector('.tb i'), lab = el.querySelector('.tl span:last-child');
+    var start = performance.now() + 1500;
+    TIMER = { iv: setInterval(function () {
+      var el2 = (performance.now() - start) / 1000; if (el2 < 0) return;
+      left = Math.max(0, total - el2); bar.style.transform = 'scaleX(' + (left / total) + ')'; lab.textContent = Math.ceil(left) + ' 秒';
+      if (left < 4) el.classList.add('low');
+    }, 100) };
+    TIMER.to = setTimeout(function () {
+      if (G.cur !== sc || sc.picked != null) return;
+      clearTimer();
+      var prev = JSON.parse(JSON.stringify(G.c.st));
+      G.choose(sc.timeout || 0); sc.timedOut = true;
+      buzz([200, 100, 200]); render(); feedback(prev, null, sc);
+    }, total * 1000 + 1500);
+  }
+
+  /* ---------- 小遊戲 ---------- */
+  var MINI_LABEL = { octopus: '八達通「嘟」一聲', tape: '打風前貼窗', pack: '執行李', snow: '剷雪' };
+  var ACX = null;
+  function beep(f, d, v, t0) {
+    try { ACX = ACX || new (window.AudioContext || window.webkitAudioContext)(); if (ACX.state === 'suspended') ACX.resume();
+      var o = ACX.createOscillator(), g = ACX.createGain(), t = ACX.currentTime + (t0 || 0); o.type = 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v || .06, t + .008); g.gain.setValueAtTime(v || .06, t + d - .02); g.gain.linearRampToValueAtTime(0, t + d);
+      o.connect(g); g.connect(ACX.destination); o.start(t); o.stop(t + d + .02); } catch (e) {}
+  }
+  var MINI_STOP = null;
+  function miniFinish(sc, score, extra) {
+    if (MINI_STOP) { MINI_STOP(); MINI_STOP = null; }
+    var before = JSON.parse(JSON.stringify(G.c.st));
+    sc.result = sc.done(G.c, Math.max(0, Math.min(1, score)), extra); sc.miniScore = score; sc.miniDone = true;
+    sc.delta = diff(before, G.c.st);
+    render(); window.scrollTo(0, 0); feedback(before, null, sc);
+    buzz(score >= .8 ? [40, 40, 40] : 60);
+  }
+  function miniShell(sc, inner, hud) {
+    app.innerHTML = '<main class="screen minis"><div class="mhud">' + hud + '</div>' + inner + '</main>';
+  }
+  function miniCountdown(n, cb) {
+    var el = document.createElement('div'); el.className = 'mcount'; document.body.appendChild(el);
+    (function tick(i) { if (i === 0) { el.textContent = '開始！'; beep(880, .12); setTimeout(function () { el.remove(); cb(); }, 450); return; } el.textContent = i; beep(520, .08); setTimeout(function () { tick(i - 1); }, 650); })(n);
+  }
+  function runMini(sc) {
+    ({ octopus: miniOctopus, tape: miniTape, pack: miniPack, snow: miniSnow })[sc.mini](sc);
+  }
+
+  /* 八達通：卡左右擺動，經過感應位置時按一下 */
+  function miniOctopus(sc) {
+    miniShell(sc, '<div class="oct" id="oct"><div class="gate"><div class="cab l"><i></i></div><div class="flap l"></div><div class="flap r"></div><div class="cab r"><i></i></div><span class="glab">入閘 ↑</span></div>' +
+      '<div class="track"><div class="pad"><span>)))</span></div><div class="ocard" id="ocard"><b>小童</b></div></div>' +
+      '<div class="olight" id="olight"></div><p class="otip">看準時機，按畫面任何地方拍卡</p></div>',
+      '<span>第 <b id="og">1</b> / 5 個閘</span><span id="ot">20 秒</span>');
+    var card = document.getElementById('ocard'), track = card.parentNode, light = document.getElementById('olight'), oct = document.getElementById('oct');
+    var pass = 0, tries = 0, t0 = 0, run = true, period = 1.7, raf, lock = false, T = 20;
+    function pos(now) { return .5 + .5 * Math.sin((now - t0) / 1000 * Math.PI * 2 / period); }
+    function frame(now) { if (!run) return; var u = pos(now); card.style.left = (u * 100) + '%';
+      var left = Math.max(0, T - (now - t0) / 1000); document.getElementById('ot').textContent = Math.ceil(left) + ' 秒';
+      if (left <= 0) return end(); raf = requestAnimationFrame(frame); }
+    function end() { run = false; cancelAnimationFrame(raf); setTimeout(function () { miniFinish(sc, pass / 5); }, 500); }
+    function tap(e) {
+      if (!run || lock || !t0) return; e.preventDefault(); tries++;
+      var u = pos(performance.now());
+      if (Math.abs(u - .5) < .1) {
+        pass++; beep(1975, .16, .07); light.className = 'olight ok'; oct.classList.add('open'); lock = true; buzz(25);
+        document.getElementById('og').textContent = Math.min(5, pass + 1);
+        setTimeout(function () { oct.classList.remove('open'); light.className = 'olight'; lock = false; period = Math.max(.85, period * .84); if (pass >= 5) end(); }, 650);
+      } else { beep(700, .09, .06); beep(700, .09, .06, .14); light.className = 'olight bad'; oct.classList.add('nope'); buzz([30, 30, 30]); lock = true;
+        setTimeout(function () { light.className = 'olight'; oct.classList.remove('nope'); lock = false; }, 450); }
+    }
+    oct.addEventListener('pointerdown', tap);
+    MINI_STOP = function () { run = false; cancelAnimationFrame(raf); };
+    miniCountdown(3, function () { t0 = performance.now(); raf = requestAnimationFrame(frame); });
+  }
+
+  /* 貼窗：在窗上由一角劃到對角，貼一個交叉 */
+  function miniTape(sc) {
+    miniShell(sc, '<div class="tape" id="tape"><div class="sky" id="sky"></div><div class="rain" id="rain"></div>' +
+      '<svg class="win" id="win" viewBox="0 0 300 300"><rect x="10" y="10" width="280" height="280" rx="6" fill="rgba(180,210,230,.25)" stroke="currentColor" stroke-width="10"/><line x1="150" y1="10" x2="150" y2="290" stroke="currentColor" stroke-width="6"/><g id="tapes"></g><line id="live" stroke="#B23A2A" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 8" opacity="0"/></svg>' +
+      '<p class="otip" id="ttip">由一角劃到對角，貼兩條膠紙</p><div class="tbanner" id="tban" hidden>天文台：八號風球即將生效！</div></div>',
+      '<span>第 <b id="tw">1</b> / 4 扇窗</span><span id="tt">22 秒</span>');
+    var svg = document.getElementById('win'), tapes = document.getElementById('tapes'), live = document.getElementById('live'), box = document.getElementById('tape');
+    var done = 0, diag = {}, start = null, t0 = 0, run = true, T = 22, raf, busy = false, rainEl = document.getElementById('rain');
+    function pt(e) { var r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 300, (e.clientY - r.top) / r.height * 300]; }
+    svg.addEventListener('pointerdown', function (e) { if (!run || !t0 || busy) return; start = pt(e); svg.setPointerCapture(e.pointerId); live.setAttribute('x1', start[0]); live.setAttribute('y1', start[1]); live.setAttribute('x2', start[0]); live.setAttribute('y2', start[1]); live.setAttribute('opacity', '1'); e.preventDefault(); });
+    svg.addEventListener('pointermove', function (e) { if (!start) return; var p = pt(e); live.setAttribute('x2', p[0]); live.setAttribute('y2', p[1]); });
+    function up(e) {
+      if (!start) return; var p = pt(e), dx = p[0] - start[0], dy = p[1] - start[1]; start = null; live.setAttribute('opacity', '0');
+      if (Math.abs(dx) < 110 || Math.abs(dy) < 110) { beep(300, .06, .04); return; }
+      var k = dx * dy > 0 ? 'a' : 'b'; if (diag[k]) return; diag[k] = 1;
+      var l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      if (k === 'a') { l.setAttribute('x1', 22); l.setAttribute('y1', 22); l.setAttribute('x2', 278); l.setAttribute('y2', 278); } else { l.setAttribute('x1', 278); l.setAttribute('y1', 22); l.setAttribute('x2', 22); l.setAttribute('y2', 278); }
+      l.setAttribute('class', 'tline'); tapes.appendChild(l); beep(240, .18, .05); buzz(15);
+      if (diag.a && diag.b) { done++; diag = {}; beep(1200, .1, .05, .1); buzz([20, 30, 20]);
+        if (done >= 4) return end();
+        document.getElementById('tw').textContent = done + 1; svg.classList.add('next'); busy = true;
+        setTimeout(function () { tapes.innerHTML = ''; svg.classList.remove('next'); busy = false; }, 380); }
+    }
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    function frame(now) { if (!run) return; var el = (now - t0) / 1000, left = Math.max(0, T - el);
+      document.getElementById('tt').textContent = Math.ceil(left) + ' 秒';
+      box.style.setProperty('--dark', String(Math.min(1, el / T))); rainEl.style.opacity = String(Math.min(.9, el / T * 1.2));
+      if (left < 7) document.getElementById('tban').hidden = false;
+      if (left <= 0) return end(); raf = requestAnimationFrame(frame); }
+    function end() { run = false; cancelAnimationFrame(raf); var part = (diag.a ? .5 : 0) + (diag.b ? .5 : 0); setTimeout(function () { miniFinish(sc, (done + (done < 4 ? part : 0)) / 4); }, 600); }
+    MINI_STOP = function () { run = false; cancelAnimationFrame(raf); };
+    miniCountdown(3, function () { t0 = performance.now(); raf = requestAnimationFrame(frame); });
+  }
+
+  /* 執行李：揀東西放入 23 公斤的行李箱 */
+  function miniPack(sc) {
+    var inBag = [], T = 60, t0 = performance.now(), run = true, iv;
+    function w() { return PACK_BASE + PACK_ITEMS.filter(function (x) { return inBag.indexOf(x.id) >= 0; }).reduce(function (a, x) { return a + x.w; }, 0); }
+    function draw() {
+      var kg = w();
+      document.getElementById('pkg').textContent = kg + ' / ' + PACK_MAX + ' 公斤';
+      document.getElementById('pbar').style.width = (kg / PACK_MAX * 100) + '%';
+      document.getElementById('pbar').className = kg >= PACK_MAX - 1 ? 'full' : '';
+      PACK_ITEMS.forEach(function (x) { var b = document.querySelector('[data-pk="' + x.id + '"]'); b.classList.toggle('in', inBag.indexOf(x.id) >= 0); });
+    }
+    miniShell(sc, '<div class="pack"><div class="pbag"><div class="pbt"><span>🧳 行李箱</span><b id="pkg"></b></div><div class="pbarw"><i id="pbar"></i></div><small>已包括 ' + PACK_BASE + ' 公斤衫褲鞋襪</small></div>' +
+      '<div class="pgrid">' + PACK_ITEMS.map(function (x) { return '<button type="button" class="pitem" data-pk="' + x.id + '"><span class="pe">' + x.e + '</span><span class="pn">' + esc(x.n) + '</span><span class="pw">' + x.w + ' 公斤</span></button>'; }).join('') + '</div>' +
+      '<button type="button" class="primary pclose" id="pclose">合上行李箱</button></div>',
+      '<span>揀你要帶走的東西</span><span id="pt">的士 60 秒後到</span>');
+    draw();
+    app.querySelector('.pgrid').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pk]'); if (!b || !run) return; var id = b.dataset.pk, it = PACK_ITEMS.filter(function (x) { return x.id === id; })[0], i = inBag.indexOf(id);
+      if (i >= 0) { inBag.splice(i, 1); beep(330, .07, .04); }
+      else if (w() + it.w > PACK_MAX) { var bw = document.querySelector('.pbag'); bw.classList.remove('nope'); void bw.offsetWidth; bw.classList.add('nope'); beep(180, .2, .05); buzz([40, 30, 40]); return; }
+      else { inBag.push(id); beep(660, .07, .04); b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 220 }); }
+      draw();
+    });
+    function end() { if (!run) return; run = false; clearInterval(iv); beep(200, .25, .06); miniFinish(sc, 1, inBag.slice()); }
+    document.getElementById('pclose').addEventListener('click', end);
+    iv = setInterval(function () { var left = Math.max(0, T - (performance.now() - t0) / 1000); var el = document.getElementById('pt'); if (el) el.textContent = left > 0 ? '的士 ' + Math.ceil(left) + ' 秒後到' : '的士到了！'; if (left < 10 && el) el.classList.add('hot'); if (left <= 0) end(); }, 200);
+    MINI_STOP = function () { run = false; clearInterval(iv); };
+  }
+
+  /* 剷雪：在雪上來回掃，剷出一條路 */
+  function miniSnow(sc) {
+    miniShell(sc, '<div class="snow"><canvas id="sc" width="360" height="440"></canvas><div class="sflake" id="sflake"></div><div class="shelp" id="shelp" hidden>鄰居推著剷雪機出來幫手！</div><p class="otip">用手指來回掃走積雪</p></div>',
+      '<span>已剷 <b id="sp">0</b>%</span><span id="st">🚌 25 秒</span>');
+    var cv = document.getElementById('sc'), g = cv.getContext('2d'), W = 360, H = 440, run = true, t0 = 0, T = 25, raf, last = null, iv, helped = false;
+    var base = document.createElement('canvas'); base.width = W; base.height = H; var b = base.getContext('2d');
+    b.fillStyle = '#3B3A3E'; b.fillRect(0, 0, W, H); b.strokeStyle = '#F3C77A'; b.lineWidth = 4; b.setLineDash([22, 18]); b.beginPath(); b.moveTo(W / 2, 0); b.lineTo(W / 2, H); b.stroke(); b.setLineDash([]);
+    b.fillStyle = '#5A4A3A'; b.fillRect(W / 2 - 40, 0, 80, 26);
+    var snow = document.createElement('canvas'); snow.width = W; snow.height = H; var s = snow.getContext('2d');
+    s.fillStyle = '#F4F6FA'; s.fillRect(0, 0, W, H);
+    for (var i = 0; i < 900; i++) { s.fillStyle = 'rgba(200,210,225,' + (Math.random() * .35) + ')'; s.beginPath(); s.arc(Math.random() * W, Math.random() * H, 2 + Math.random() * 7, 0, 6.3); s.fill(); }
+    function scrape(x, y) { s.save(); s.globalCompositeOperation = 'destination-out'; s.beginPath(); s.arc(x, y, 30, 0, 6.3); s.fill(); s.restore(); }
+    function line(a, c) { var n = Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / 8); for (var i = 0; i <= n; i++) scrape(a[0] + (c[0] - a[0]) * i / n, a[1] + (c[1] - a[1]) * i / n); }
+    function pt(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+    cv.addEventListener('pointerdown', function (e) { if (!run || !t0) return; last = pt(e); cv.setPointerCapture(e.pointerId); scrape(last[0], last[1]); e.preventDefault(); });
+    cv.addEventListener('pointermove', function (e) { if (!last || !run) return; var p = pt(e); line(last, p); last = p; });
+    cv.addEventListener('pointerup', function () { last = null; }); cv.addEventListener('pointercancel', function () { last = null; });
+    function cleared() { var d = s.getImageData(0, 0, W, H).data, n = 0, k = 0; for (var y = 6; y < H; y += 12) for (var x = 6; x < W; x += 12) { k++; if (d[(y * W + x) * 4 + 3] < 128) n++; } return n / k; }
+    function frame(now) { if (!run) return;
+      if (Math.random() < .5) { s.fillStyle = 'rgba(244,246,250,.9)'; for (var j = 0; j < 3; j++) { s.beginPath(); s.arc(Math.random() * W, Math.random() * H, 2.5, 0, 6.3); s.fill(); } }
+      g.drawImage(base, 0, 0); g.drawImage(snow, 0, 0); raf = requestAnimationFrame(frame); }
+    var neighbour = !!(G.c.p && G.c.p.neighbor);
+    iv = setInterval(function () { if (!run || !t0) return;
+      var el = (performance.now() - t0) / 1000, left = Math.max(0, T - el), c2 = cleared();
+      document.getElementById('sp').textContent = Math.round(c2 * 100); document.getElementById('st').textContent = '🚌 ' + Math.ceil(left) + ' 秒';
+      if (neighbour && !helped && el > 9) { helped = true; document.getElementById('shelp').hidden = false; buzz(40); var y0 = 0; (function sweep() { if (!run) return; for (var x = 0; x <= W; x += 20) scrape(x, y0); y0 += 14; if (y0 < H * .45) setTimeout(sweep, 40); })(); }
+      if (c2 >= .85 || left <= 0) { run = false; clearInterval(iv); cancelAnimationFrame(raf); setTimeout(function () { miniFinish(sc, c2); }, 400); }
+    }, 250);
+    MINI_STOP = function () { run = false; clearInterval(iv); cancelAnimationFrame(raf); };
+    g.drawImage(base, 0, 0); g.drawImage(snow, 0, 0);
+    miniCountdown(3, function () { t0 = performance.now(); raf = requestAnimationFrame(frame); });
+  }
+
+  /* 滑動繼續：拖到最右邊才會繼續，避免傾到一半不小心撳過了 */
+  function setupSlide() {
+    var sl = document.getElementById('slide'); if (!sl) return;
+    var knob = sl.querySelector('.knob'), fill = sl.querySelector('.fill'), lab = sl.querySelector('.lab');
+    var max = function () { return sl.clientWidth - knob.offsetWidth - 8; }, x = 0, start = null, done = false;
+    function set(v, anim) {
+      x = Math.max(0, Math.min(max(), v)); var u = max() ? x / max() : 0;
+      knob.style.transition = fill.style.transition = anim ? 'transform .35s cubic-bezier(.3,1.4,.5,1), width .35s cubic-bezier(.3,1.4,.5,1)' : 'none';
+      knob.style.transform = 'translateX(' + x + 'px)'; fill.style.width = (x + 64) + 'px'; lab.style.opacity = String(1 - u * 1.4);
+      knob.setAttribute('aria-valuenow', String(Math.round(u * 100)));
+    }
+    function finish() {
+      if (done) return; done = true; set(max(), true); sl.classList.add('done'); buzz(30);
+      setTimeout(function () { document.documentElement.classList.remove('pzmode'); go(); }, 380);
+    }
+    knob.addEventListener('pointerdown', function (e) { if (done) return; start = e.clientX - x; knob.setPointerCapture(e.pointerId); knob.style.cursor = 'grabbing'; e.preventDefault(); });
+    knob.addEventListener('pointermove', function (e) { if (start == null) return; set(e.clientX - start, false); });
+    function up() { if (start == null) return; start = null; knob.style.cursor = ''; if (x > max() * .82) finish(); else set(0, true); }
+    knob.addEventListener('pointerup', up); knob.addEventListener('pointercancel', up);
+    knob.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); finish(); } });
+    knob.addEventListener('click', function (e) { e.stopPropagation(); if (x < 4 && !done) { set(Math.min(max() * .25, 60), true); setTimeout(function () { if (!done) set(0, true); }, 420); } });
+  }
+
   /* ---------- 畫面 ---------- */
   function render() {
     var c = G.c, sc = G.cur;
     palette(sc.phase, sc.warm);
+    document.documentElement.classList.toggle('pzmode', !!sc.pause);
+    if (sc.pause) {
+      app.innerHTML = '<main class="screen pzscreen"><header class="meta"><span>' + sc.y + '年 · ' + sc.age + '歲 · ' + esc(sc.place) + '</span><span class="who">' + esc(c.cn + ' ' + c.en) + '</span></header>' +
+        '<div class="pausewrap"><svg class="pz" viewBox="0 0 150 150" aria-hidden="true"><circle class="ring" cx="75" cy="75" r="66" fill="none" stroke="#F3C77A" stroke-width="1.5"/><circle class="ring2" cx="75" cy="75" r="50" fill="none" stroke="#F3C77A" stroke-width="2"/><circle class="ring3" cx="75" cy="75" r="34" fill="#F3C77A" opacity=".25"/>' +
+        '<rect x="64" y="60" width="7" height="30" rx="2" fill="#F3C77A"/><rect x="79" y="60" width="7" height="30" rx="2" fill="#F3C77A"/></svg>' +
+        '<p class="pbig">停一停</p><span class="pchip">' + esc(sc.pause) + '</span><p class="ptext">' + esc(sc.text) + '</p><p class="pq">' + esc(sc.q) + '</p>' +
+        '<p class="phint"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="#F3C77A" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 9h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-4a2 2 0 0 1-2-2v-1" fill="none" stroke="#F3C77A" stroke-width="1.6" stroke-linejoin="round" opacity=".6"/></svg>放低電話，和身邊的人傾一傾，然後才繼續。</p></div>' +
+        '<div class="slide" id="slide"><div class="fill"></div><span class="lab">向右滑動，' + esc(sc.btn) + '</span>' +
+        '<button type="button" class="knob" role="slider" aria-label="向右滑動，' + esc(sc.btn) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M7 6l7 7-7 7M13 6l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></main>';
+      setupSlide();
+      return;
+    }
+    if (sc.mini) {
+      var h2 = '<main class="screen"><header class="meta"><span>' + sc.y + '年 · ' + sc.age + '歲 · ' + esc(sc.place) + '</span><span class="who">' + esc(c.cn + ' ' + c.en) + '</span></header>' + statsHTML(c, sc.miniDone ? sc.delta : null);
+      if (sc.art && !sc.miniDone) h2 += '<figure class="photo" style="transform:rotate(' + tilt + 'deg)">' + art(sc.art, sc) + '<figcaption>' + esc(sc.cap || '') + '</figcaption></figure>';
+      h2 += '<span class="minichip">小遊戲 · ' + MINI_LABEL[sc.mini] + '</span><h1>' + esc(sc.title) + '</h1>';
+      if (!sc.miniDone) h2 += '<p class="narr">' + esc(sc.text) + '</p><div class="howto"><b>玩法</b>' + esc(sc.how) + '</div><div class="choices"><button type="button" class="mstart" data-ministart="1">開始！</button><button type="button" class="mskip" data-miniskip="1">跳過小遊戲</button></div>';
+      else {
+        var sl = sc.miniSkipped ? '跳過了小遊戲' : sc.mini === 'octopus' ? '過閘：' + Math.round(sc.miniScore * 5) + ' / 5' : sc.mini === 'tape' ? '貼好：' + Math.floor(sc.miniScore * 4 + .001) + ' / 4 扇窗' : sc.mini === 'snow' ? '剷走了 ' + Math.round(sc.miniScore * 100) + '% 積雪' : '行李箱合上了';
+        h2 += '<div class="result"><span class="picked">' + sl + '</span><p>' + esc(sc.result) + '</p>' + deltaChips(sc.delta) + '</div><div class="choices"><button type="button" class="primary" data-next="1">繼續</button></div>';
+      }
+      app.innerHTML = h2 + '</main>';
+      return;
+    }
     tilt = -tilt || -1.2;
     var head = '<header class="meta"><span>' + sc.y + '年 · ' + sc.age + '歲 · ' + esc(sc.place) + '</span><span class="who">' + esc(c.cn + ' ' + c.en) + '</span></header>' + statsHTML(c, sc.delta);
     var mapped = ART_BY_TITLE[sc.title];
     var ak = sc.art || (mapped && mapped[0]);
     var cap = sc.cap || (mapped ? (sc.future || /^\d/.test(mapped[1]) ? mapped[1] : sc.y + ' · ' + mapped[1]) : '');
-    var photo = ak ? '<figure class="photo" style="transform:rotate(' + tilt + 'deg)">' + art(ak, sc) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
+    var photo = sc.surprise ? '<figure class="photo sp" style="transform:rotate(' + tilt + 'deg)">' + sArt(sc.surprise.anim) + '<figcaption>' + esc(sc.y + ' · ' + sc.title) + '</figcaption></figure>' : ak ? '<figure class="photo" style="transform:rotate(' + tilt + 'deg)">' + art(ak, sc) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
     var top = sc.phase === 'air'
       ? '<div class="warmzone">' + head + photo + '</div><svg class="tear" aria-hidden="true" viewBox="0 0 390 22" preserveAspectRatio="none"><path d="M0 0H390V8L376 16 360 6 342 18 326 7 310 15 292 5 276 17 258 8 240 19 224 6 206 14 190 4 172 17 156 8 138 18 120 6 104 15 86 5 70 17 52 7 36 16 18 6 0 14Z" style="fill:var(--hk-bg)"/></svg>'
       : head + photo;
     var h = '<main class="screen">' + top;
     if (sc.chip) h += '<span class="chip">' + esc(sc.chip) + '</span>';
     if (sc.turn) h += '<span class="chip turn">人生轉捩點 · 這個決定會影響之後幾年</span>';
+    var SK = sc.surprise ? (sc.surprise.kind === 'good' ? 'good' : '') : '';
+    if (sc.surprise) h += '<span class="sbanner ' + SK + '"><i></i>' + SURP_LABEL[sc.surprise.kind] + '</span>';
     h += '<h1>' + esc(sc.title) + '</h1>';
+    if (sc.surprise) { var cz = sc.surprise.cause; h += '<div class="cause ' + SK + '">' + BF + '<div><small>蝴蝶效應</small><p>因為 ' + cz.age + ' 歲那年，你選擇了「' + esc(cz.c) + '」</p></div></div>'; }
     if (sc.why) h += '<p class="why"><b>因為</b><span>' + esc(sc.why) + '</span></p>';
     h += '<p class="narr">' + esc(sc.text) + '</p>';
     (sc.say || []).forEach(function (s) { h += '<div class="say"><span>' + esc(s[0]) + '</span><div>' + esc(s[1]) + '</div></div>'; });
     if (sc.note) h += '<div class="notes">' + sc.note.map(function (n) { return '<span>' + esc(n) + '</span>'; }).join('') + '</div>';
     if (sc.choices && sc.picked == null) {
+      if (sc.timer) h += '<div class="timer" role="timer"><div class="tl"><span>快啲決定！</span><span>' + sc.timer + ' 秒</span></div><div class="tb"><i></i></div></div>';
       h += '<div class="choices">' + sc.choices.map(function (ch, i) {
         if (ch.lock) return '<button type="button" disabled><span>' + esc(ch.t) + '</span><small>' + LOCK + '選不到：' + esc(ch.lock) + '</small></button>';
         return '<button type="button" data-i="' + i + '">' + esc(ch.t) + '</button>';
       }).join('') + '</div>';
     } else {
-      if (sc.choices) h += '<div class="result"><span class="picked">你選了：' + esc(sc.choices[sc.picked].t) + '</span>' + (sc.result ? '<p>' + esc(sc.result) + '</p>' : '') + deltaChips(sc.delta) + '</div>';
+      if (sc.choices) h += '<div class="result">' + (sc.turn ? '<div class="stamp">人生轉捩點</div>' : '') + (sc.timedOut ? '<span class="timedout">時間到！你猶豫了一下，結果……</span>' : '') + '<span class="picked">你選了：' + esc(sc.choices[sc.picked].t) + '</span>' + (sc.result ? '<p>' + esc(sc.result) + '</p>' : '') + deltaChips(sc.delta)
+        + (sc.omen ? '<div class="omen">' + BF.replace('class="bf"', '') + '<span>這個選擇，也許會在將來某一天回來找你……</span></div>' : '') + '</div>';
       if (sc.twist) h += '<div class="twist" role="status"><b>插曲</b><p>' + esc(sc.twist) + '</p></div>';
       h += '<div class="choices"><button type="button" class="primary" data-next="1">' + esc(sc.btn || '繼續') + '</button></div>';
     }
@@ -2858,25 +3712,41 @@ var ART_BY_TITLE = {
     app.innerHTML = h;
   }
   function go() {
+    clearTimer();
+    if (MINI_STOP) { MINI_STOP(); MINI_STOP = null; }
     var sc = G.next();
     if (!sc) { showEnd(); return; }
     render();
     window.scrollTo(0, 0);
+    if (sc.surprise) surpIntro(sc);
+    if (!sc.choices && sc.delta && Object.keys(sc.delta).length) {
+      var prev = {}; for (var k in G.c.st) prev[k] = G.c.st[k] - (sc.delta[k] || 0);
+      setTimeout(function () { if (G.cur === sc) feedback(prev, null, sc); }, sc.surprise ? 1300 : 200);
+    }
+    if (sc.timer && sc.choices && sc.picked == null) startTimer(sc);
   }
 
   app.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.start) { G = new Game(); go(); return; }
     if (b.dataset.next) { go(); return; }
+    if (b.dataset.ministart) { runMini(G.cur); return; }
+    if (b.dataset.miniskip) { G.cur.miniSkipped = true; miniFinish(G.cur, G.cur.mini === 'pack' ? 1 : .5, G.cur.mini === 'pack' ? ['album', 'scarf'] : undefined); return; }
     if (b.dataset.i != null) {
-      G.choose(+b.dataset.i);
-      var sc = G.cur;
-      if (!sc.result && !sc.twist && !Object.keys(sc.delta).length) { go(); return; }
-      render();
+      if (G.cur.picked != null || app.querySelector('.choices.fading')) return;
+      clearTimer();
+      var prev = JSON.parse(JSON.stringify(G.c.st)), rect = b.getBoundingClientRect();
+      b.classList.add('chosen'); b.parentNode.classList.add('fading');
+      setTimeout(function () {
+        G.choose(+b.dataset.i);
+        var sc = G.cur;
+        if (!sc.result && !sc.twist && !Object.keys(sc.delta).length && !sc.omen) { go(); return; }
+        render(); feedback(prev, rect, sc);
+      }, reduced() ? 0 : 260);
       return;
     }
     if (b.dataset.share) { showShare(); return; }
-    if (b.dataset.again) { document.documentElement.classList.remove('pmode'); showStart(); window.scrollTo(0, 0); return; }
+    if (b.dataset.again) { document.documentElement.classList.remove('pmode', 'pzmode'); showStart(); window.scrollTo(0, 0); return; }
   });
 
   /* ---------- 開始 ---------- */
@@ -3072,10 +3942,35 @@ var ART_BY_TITLE = {
     return '<svg viewBox="0 0 ' + (n + 2 * m) + ' ' + (n + 2 * m) + '" shape-rendering="crispEdges" role="img" aria-label="傳到大螢幕的 QR 碼"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
   }
   function showShare() {
-    var c = G.c, code = shareEncode(c);
+    var c = G.c;
+    document.querySelectorAll('.sflash, .vign, .fly, .spk').forEach(function (n) { n.remove(); });
     var lay = document.createElement('div');
     lay.className = 'qrlay'; lay.id = 'qrlay';
-    lay.innerHTML = '<div class="qrcard"><p class="qrname">' + esc(c.cn) + ' ' + esc(c.en) + '</p>' +
+    document.body.appendChild(lay);
+    MB = { a: null, b: null, c: null };
+    drawBuilder();
+  }
+  var MB = null;
+  function drawBuilder() {
+    var c = G.c, lay = document.getElementById('qrlay'); if (!lay) return;
+    var step = MB.a == null ? 1 : MB.b == null ? 2 : 3;
+    var opts = step === 1 ? MSG_A : step === 2 ? MSG_B[MB.a] : MSG_C;
+    var pv = (MB.a != null ? '<b>' + esc(MSG_A[MB.a]) + '</b>' : '<i>＿＿＿</i>') + (MB.b != null ? '<b>' + esc(MSG_B[MB.a][MB.b]) + '</b>' : MB.a != null ? '<i>＿＿＿＿＿</i>' : '') + (MB.c != null && MSG_C[MB.c] ? '<b>' + esc(MSG_C[MB.c]) + '</b>' : '');
+    var lab = ['揀一個開頭', '接住講……', '最後，加一句？'][step - 1];
+    lay.innerHTML = '<div class="qrcard"><p class="qrname">對' + esc(c.cn) + '講一句說話</p>' +
+      '<p class="qrtip">這句說話會和' + esc(c.cn) + '的一生一起，出現在大螢幕上。</p>' +
+      '<div class="mbprev" aria-live="polite">「' + pv + '」</div>' +
+      '<div class="mbstep"><span>' + step + ' / 3</span>' + lab + '</div>' +
+      '<div class="mbopts">' + opts.map(function (t, i) { return '<button type="button" class="mbopt" data-mb="' + i + '">' + (t ? esc(t) : '不用了') + '</button>'; }).join('') + '</div>' +
+      '<div class="qrbtns">' + (step > 1 ? '<button type="button" data-mbback="1">上一步</button>' : '<button type="button" data-qrskip="1">不寫了，直接生成 QR 碼</button>') +
+      '<button type="button" data-qrclose="1">取消</button></div></div>';
+  }
+  function showQR(ix) {
+    var c = G.c, code = shareWithMsg(c, ix), msg = msgBuild(ix);
+    closeShare();
+    var lay = document.createElement('div');
+    lay.className = 'qrlay'; lay.id = 'qrlay';
+    lay.innerHTML = '<div class="qrcard"><p class="qrname">' + esc(c.cn) + ' ' + esc(c.en) + '</p>' + (msg ? '<p class="qrmsg">「' + esc(msg) + '」</p>' : '') +
       '<div class="qrbox">' + qrSVG(code) + '</div>' +
       '<p class="qrtip">把手機亮度調到最高，然後把螢幕對準大螢幕旁邊的電腦鏡頭，距離大約一個手掌。大螢幕亮起你的光，就完成了。</p>' +
       '<div class="qrbtns"><button type="button" data-qrclose="1">完成</button><button type="button" class="qrcopy" data-qrcopy="1">鏡頭掃不到？複製代碼</button></div></div>';
@@ -3100,6 +3995,13 @@ var ART_BY_TITLE = {
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('#qrlay button'); if (!b) return;
     if (b.dataset.qrclose) closeShare();
+    if (b.dataset.qrskip) showQR(null);
+    if (b.dataset.mbback) { if (MB.b != null) MB.b = null; else MB.a = null; drawBuilder(); }
+    if (b.dataset.mb != null) {
+      var i = +b.dataset.mb;
+      if (MB.a == null) MB.a = i; else if (MB.b == null) MB.b = i; else { MB.c = i; showQR([MB.a, MB.b, MB.c]); return; }
+      drawBuilder();
+    }
     if (b.dataset.qrcopy) copyShare(b);
   });
   showStart();
