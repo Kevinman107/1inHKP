@@ -2323,14 +2323,6 @@ function addMore(c, at, atF, atK, firstJobY, END) {
       fx: function (c) { add(c, { hea: -1 }); } };
     return null;
   });
-  ca(K0 + 10, function (c) {
-    if (!c.p.tutorJob || c.p.hobby === 'math') return null;
-    return { title: '中文學校', why: '讀大學時你做過私人補習', text: '附近的中文學校在招聘星期六老師，教小朋友廣東話和中文字。',
-      choices: [
-        { t: '去教', fx: function (c) { c.f.chiSchool = true; add(c, { res: 4, rel: 3 }); }, r: '第一堂，有個小朋友問你：「老師，點解個『龜』字咁多筆？」' },
-        { t: '週末想休息', fx: function (c) { add(c, { hea: 2 }); }, r: '你把招聘傳單轉發給了一個朋友。' }
-      ] };
-  });
   ca(nextM(12, K0 + 11), function (c) {
     if (!c.p.neighbor) return null;
     return { title: '鄰居', why: '冬天你敲門請鄰居幫手搭電', text: '下大雪的早上，你打開門，發現門前的雪已經被鄰居用剷雪機剷好了。你焗了一盤蛋撻送過去。',
